@@ -1649,11 +1649,84 @@
         /* ===== Slide 11-14 Revamp: Info-Left + Screenshots-Right ===== */
         .layout-split {
             display: grid;
-            grid-template-columns: minmax(0, 3.5fr) minmax(0, 6.5fr);
-            gap: 16px;
+            grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+            gap: 14px;
             flex: 1;
             min-height: 0;
-            margin-top: 12px;
+            margin-top: 8px;
+        }
+
+        /* Big variant for slides 12-15: right panel dominant */
+        .layout-split.big-right,
+        .slide.compact-header .layout-split {
+            grid-template-columns: minmax(0, 2.5fr) minmax(0, 7.5fr);
+            gap: 12px;
+            margin-top: 6px;
+        }
+
+        /* Info blocks compacted for compact-header slides */
+        .slide.compact-header .info-block {
+            padding: 8px 10px;
+        }
+
+        .slide.compact-header .info-block-title {
+            font-size: 12px;
+        }
+
+        .slide.compact-header .info-block-desc {
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        /* Compact header for screenshot-dominant slides — gives more vertical space */
+        .slide.compact-header {
+            padding: 24px 36px 16px;
+        }
+
+        .slide.compact-header .slide-header {
+            margin-bottom: 8px;
+        }
+
+        .slide.compact-header .slide-eyebrow {
+            font-size: 11px;
+            margin-bottom: 4px;
+        }
+
+        .slide.compact-header .slide-title {
+            font-size: clamp(22px, 2.4vw, 28px);
+            margin-bottom: 4px;
+        }
+
+        .slide.compact-header .slide-subtitle {
+            font-size: 12.5px;
+            line-height: 1.45;
+            max-width: 100%;
+        }
+
+        .slide.compact-header .aic-tracker {
+            margin-top: 6px;
+            padding: 6px 12px;
+            font-size: 10.5px;
+        }
+
+        .slide.compact-header .slide-footer {
+            padding-top: 8px;
+            font-size: 10px;
+        }
+
+        /* Right cell label compacted to give image more room */
+        .compact-header .right-cell-label {
+            font-size: 10px;
+            padding: 0;
+        }
+
+        .compact-header .right-cell-label .cell-tag {
+            font-size: 9.5px;
+            padding: 1px 6px;
+        }
+
+        .compact-header .layout-right {
+            padding: 10px;
         }
 
         .layout-left {
@@ -2724,7 +2797,7 @@
         </div>
 
         <!-- ============ SLIDE 12: CARI & PILIH AKUN (3 VARIANT) ============ -->
-        <div class="slide">
+        <div class="slide compact-header">
             <div class="slide-header">
                 <div class="brand">
                     <span class="brand-dot"></span>
@@ -2788,7 +2861,7 @@
         </div>
 
         <!-- ============ SLIDE 13: LENGKAPI DATA ORANG TUA (2 VARIANT) ============ -->
-        <div class="slide">
+        <div class="slide compact-header">
             <div class="slide-header">
                 <div class="brand">
                     <span class="brand-dot"></span>
@@ -2857,7 +2930,7 @@
         </div>
 
         <!-- ============ SLIDE 14: LENGKAPI DATA ANAK ============ -->
-        <div class="slide">
+        <div class="slide compact-header">
             <div class="slide-header">
                 <div class="brand">
                     <span class="brand-dot"></span>
@@ -2939,7 +3012,7 @@
         </div>
 
         <!-- ============ SLIDE 15: KONFIRMASI & TOTAL BAYAR ============ -->
-        <div class="slide">
+        <div class="slide compact-header">
             <div class="slide-header">
                 <div class="brand">
                     <span class="brand-dot"></span>
@@ -2964,30 +3037,35 @@
                 <span class="aic-tracker-step active">4. Konfirmasi</span>
             </div>
 
-            <div class="dual-screen animate-in">
-                <div class="dual-screen-card">
-                    <div class="dual-screen-header">
-                        <div class="dual-screen-num">1</div>
-                        <div class="dual-screen-title">Sampaikan ke Customer</div>
+            <div class="layout-split animate-in">
+                <div class="layout-left">
+                    <div class="info-block tag-a">
+                        <div class="info-block-header">
+                            <span class="info-block-tag">1</span>
+                            <div class="info-block-title">Sampaikan ke Customer</div>
+                        </div>
+                        <div class="info-block-desc">3 hal: <strong>Akses Login Anak</strong> (Username/PIN ke WA Anak), <strong>Akses Login Ortu</strong> (No HP Ortu), <strong>Invoice</strong> ke WA Ortu.</div>
                     </div>
-                    <div class="dual-screen-image">
-                        <img src="bayar/bayar-7.png" alt="Konfirmasi — info yang perlu disampaikan ke customer">
-                    </div>
-                    <div class="dual-screen-desc">
-                        Sampaikan 3 hal: <strong>Akses Login Anak</strong> (Username/PIN ke WA Anak), <strong>Akses Login Ortu</strong> (No HP Ortu), <strong>Invoice</strong> (ke WA Ortu).
+                    <div class="info-block tag-c">
+                        <div class="info-block-header">
+                            <span class="info-block-tag">2</span>
+                            <div class="info-block-title">Rincian & Total</div>
+                        </div>
+                        <div class="info-block-desc">Summary final: profil anak, data ortu, <strong>kode kupon</strong> (Sispres/Renewal/dll), rincian harga, total. CTA: <em>"Pilih Metode Pembayaran"</em>.</div>
                     </div>
                 </div>
-
-                <div class="dual-screen-card accent">
-                    <div class="dual-screen-header">
-                        <div class="dual-screen-num">2</div>
-                        <div class="dual-screen-title">Rincian & Total</div>
+                <div class="layout-right cols-2">
+                    <div class="right-cell">
+                        <div class="right-cell-image">
+                            <img src="bayar/bayar-7.png" alt="Konfirmasi — info ke customer">
+                        </div>
+                        <div class="right-cell-label"><span class="cell-tag">1</span> Sampaikan ke Customer</div>
                     </div>
-                    <div class="dual-screen-image">
-                        <img src="bayar/bayar-8.png" alt="Tujuan pembelian — kupon diskon dan total bayar">
-                    </div>
-                    <div class="dual-screen-desc">
-                        Tampilan summary final: profil anak, data ortu, <strong>kode kupon</strong> (Sispres/Renewal/dll), rincian harga, total. CTA: <em>"Pilih Metode Pembayaran"</em>.
+                    <div class="right-cell tag-c">
+                        <div class="right-cell-image">
+                            <img src="bayar/bayar-8.png" alt="Rincian harga & total bayar">
+                        </div>
+                        <div class="right-cell-label"><span class="cell-tag">2</span> Rincian & Total</div>
                     </div>
                 </div>
             </div>
