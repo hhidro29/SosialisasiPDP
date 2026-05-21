@@ -1729,6 +1729,197 @@
             padding: 10px;
         }
 
+        /* ===== Summary Slide ===== */
+        .summary-hero {
+            background: var(--gradient-accent);
+            color: #fff;
+            border-radius: 14px;
+            padding: 14px 22px;
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: var(--shadow-md);
+            flex-shrink: 0;
+        }
+
+        .summary-hero-tag {
+            background: rgba(255,255,255,0.25);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            white-space: nowrap;
+        }
+
+        .summary-hero-date {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+        }
+
+        .summary-hero-desc {
+            flex: 1;
+            font-size: 13px;
+            line-height: 1.5;
+            opacity: 0.95;
+        }
+
+        .summary-hero-desc strong { font-weight: 800; }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 12px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .summary-col {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 14px;
+            padding: 14px 16px;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .summary-col-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 14px;
+            color: var(--color-text);
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--color-border);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .summary-col-icon {
+            font-size: 20px;
+            line-height: 1;
+        }
+
+        .summary-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .summary-list li {
+            position: relative;
+            padding-left: 22px;
+            font-size: 12px;
+            line-height: 1.5;
+            color: var(--color-text);
+        }
+
+        .summary-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--color-success);
+            font-weight: 800;
+            font-size: 13px;
+        }
+
+        .summary-list li strong {
+            color: var(--color-primary-dark);
+            font-weight: 700;
+        }
+
+        .summary-list li.warn::before {
+            content: "⚠";
+            color: var(--color-danger);
+        }
+
+        .summary-list li.warn strong {
+            color: var(--color-danger);
+        }
+
+        .summary-timeline {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .summary-timeline li {
+            font-size: 12px;
+            color: var(--color-text);
+            line-height: 1.5;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .date-pill {
+            background: var(--color-bg-soft);
+            color: var(--color-primary-dark);
+            font-weight: 700;
+            font-size: 10.5px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            flex-shrink: 0;
+            white-space: nowrap;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .date-pill.highlight {
+            background: #FFF4E6;
+            color: #8B4A1A;
+        }
+
+        .date-pill.go-live {
+            background: var(--color-success);
+            color: #fff;
+        }
+
+        .summary-cta {
+            margin-top: 10px;
+            background: linear-gradient(135deg, #EEF7FF 0%, #F7FBFF 100%);
+            border: 1px solid #C5DDF2;
+            border-radius: 12px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-shrink: 0;
+        }
+
+        .summary-cta-icon {
+            font-size: 24px;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .summary-cta-content {
+            font-size: 12px;
+            color: var(--color-text);
+            line-height: 1.5;
+        }
+
+        .summary-cta-content strong {
+            color: var(--color-primary-dark);
+            font-weight: 700;
+        }
+
         .layout-left {
             display: flex;
             flex-direction: column;
@@ -2010,7 +2201,7 @@
             <div class="animate-in">
                 <div class="slide-eyebrow">Latar Belakang Project</div>
                 <h1 class="slide-title">Penyesuaian Sistem Ruangguru<br>untuk <span class="accent">UU PDP</span></h1>
-                <p class="slide-subtitle">Mulai 2 Juni 2026, sistem registrasi, login, dan pembayaran berubah agar patuh pada UU Perlindungan Data Pribadi. Berikut konteks dan tujuannya.</p>
+                <p class="slide-subtitle">Mulai 6 Juni 2026, sistem registrasi, login, dan pembayaran berubah agar patuh pada UU Perlindungan Data Pribadi. Berikut konteks dan tujuannya.</p>
             </div>
 
             <div class="pdp-info animate-in">
@@ -2055,7 +2246,7 @@
 
             <div class="slide-footer">
                 <div>UU PDP Sosialisasi · 21 Mei 2026</div>
-                <div class="footer-pill">📌 Rollout Nasional · 2–5 Juni 2026</div>
+                <div class="footer-pill">📌 Berlaku Sejak 6 Juni 2026</div>
             </div>
         </div>
 
@@ -3100,6 +3291,75 @@
             <div class="slide-footer">
                 <div>UU PDP Sosialisasi · 21 Mei 2026</div>
                 <div class="footer-pill">📌 Berlaku Sejak 6 Juni 2026</div>
+            </div>
+        </div>
+
+        <!-- ============ SLIDE 16: SUMMARY / RINGKASAN ============ -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="brand">
+                    <span class="brand-dot"></span>
+                    Ruangguru × Sosialisasi Agent
+                </div>
+                <div class="slide-tag">Penutup</div>
+            </div>
+
+            <div class="animate-in">
+                <div class="slide-eyebrow">Ringkasan</div>
+                <h1 class="slide-title">Yang Perlu <span class="accent">Diingat</span></h1>
+            </div>
+
+            <div class="summary-hero animate-in">
+                <div class="summary-hero-tag">📅 GO LIVE</div>
+                <div class="summary-hero-date">6 Juni 2026</div>
+                <div class="summary-hero-desc">Sistem baru berlaku — <strong>100% pembayaran wajib via AIC</strong>. Tidak ada guest purchase atau invoice manual lagi.</div>
+            </div>
+
+            <div class="summary-grid animate-in">
+                <div class="summary-col">
+                    <div class="summary-col-header">
+                        <span class="summary-col-icon">💳</span>
+                        <span>Pembayaran (AIC) — Yang Berubah</span>
+                    </div>
+                    <ul class="summary-list">
+                        <li><strong>Semua pembayaran wajib via AIC</strong> — organik, agent, renewal, split paket.</li>
+                        <li>Cari akun pakai <strong>No HP Ortu</strong> (best practice) atau No HP Anak.</li>
+                        <li>Hasil pencarian sudah mencakup <strong>akun aktif, data CBC, & leads ter-assign</strong>.</li>
+                        <li>4 step: Cari Akun → <strong>Orang Tua</strong> → <strong>Anak</strong> → Konfirmasi.</li>
+                        <li><strong>Renewal</strong> wajib via mode "Sudah punya akun".</li>
+                        <li><strong>Lead auto-assign</strong> ke agent setelah AIC sukses (no CSV manual).</li>
+                        <li><strong>Semua kupon</strong> (Sispres, Renewal, dll) bisa di AIC.</li>
+                        <li class="warn">Data customer <strong>wajib akurat</strong> — UU PDP sanksi pidana untuk data palsu/fiktif.</li>
+                    </ul>
+                </div>
+
+                <div class="summary-col">
+                    <div class="summary-col-header">
+                        <span class="summary-col-icon">📅</span>
+                        <span>Timeline Sosialisasi</span>
+                    </div>
+                    <ul class="summary-timeline">
+                        <li><span class="date-pill">21 Mei</span> <span>Leadership RM sync</span></li>
+                        <li><span class="date-pill">21–26 Mei</span> <span>Modul + piloting internal</span></li>
+                        <li><span class="date-pill">26 Mei</span> <span>Sosialisasi ke 5 region pilot</span></li>
+                        <li><span class="date-pill highlight">2–3 Juni</span> <span>Sosialisasi <strong>BM</strong> (Workshop 2 arah)</span></li>
+                        <li><span class="date-pill highlight">4–5 Juni</span> <span>Sosialisasi <strong>FEC & SA</strong> (1 arah + BM support)</span></li>
+                        <li><span class="date-pill go-live">6 Juni</span> <span><strong>Sistem AIC GO LIVE 🚀</strong></span></li>
+                        <li><span class="date-pill">6 Juni+</span> <span>Video tutorial closing + FAQ docs</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="summary-cta animate-in">
+                <div class="summary-cta-icon">💬</div>
+                <div class="summary-cta-content">
+                    <strong>Ada pertanyaan?</strong> Hubungi BM masing-masing region atau tim PIC sosialisasi (Joe, Putri, Helen, Alvin). FAQ & video tutorial akan tersedia setelah 6 Juni.
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <div>UU PDP Sosialisasi · 21 Mei 2026</div>
+                <div class="footer-pill">🚀 Terima kasih — sukses sosialisasi!</div>
             </div>
         </div>
 
