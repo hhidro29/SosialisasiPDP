@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# Build / deploy output (Vercel deploy folder is generated from source)
+deploy/
+
+# Vercel
+.vercel/
+
+# Editor
+.claude/
+.idea/
+.vscode/

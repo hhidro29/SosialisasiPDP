@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temuan Komdigi PDP — B-539/DJPRD.2/AI.05.01/05/2026</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --surface: #ffffff;
+    --text: #1f2937;
+    --text-muted: #6b7280;
+    --border: #e5e7eb;
+    --p0: #dc2626;
+    --p0-bg: #fef2f2;
+    --p1: #ea580c;
+    --p1-bg: #fff7ed;
+    --p2: #ca8a04;
+    --p2-bg: #fefce8;
+    --ok: #059669;
+    --ok-bg: #ecfdf5;
+    --accent: #1e40af;
+    --accent-bg: #eff6ff;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 24px;
+  }
+
+  header {
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+  }
+
+  header .label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+
+  header h1 {
+    font-size: 28px;
+    margin: 0 0 12px 0;
+    line-height: 1.3;
+  }
+
+  header .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  header .meta strong { color: var(--text); }
+
+  .alert {
+    background: var(--p0-bg);
+    border-left: 4px solid var(--p0);
+    padding: 16px 20px;
+    border-radius: 4px;
+    margin: 24px 0;
+  }
+
+  .alert h3 {
+    margin: 0 0 8px 0;
+    color: var(--p0);
+    font-size: 15px;
+  }
+
+  .alert p {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 24px 0;
+  }
+
+  .summary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+  }
+
+  .summary-card .num {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .summary-card .label {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .summary-card.p0 .num { color: var(--p0); }
+  .summary-card.p1 .num { color: var(--p1); }
+  .summary-card.p2 .num { color: var(--p2); }
+
+  h2.section {
+    font-size: 22px;
+    margin: 48px 0 16px 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .legal-box {
+    background: var(--accent-bg);
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+
+  .legal-box h4 {
+    margin: 0 0 8px 0;
+    font-size: 14px;
+    color: var(--accent);
+  }
+
+  .legal-box ul {
+    margin: 8px 0 0 0;
+    padding-left: 20px;
+    font-size: 14px;
+  }
+
+  .legal-box li { margin-bottom: 4px; }
+
+  .product-section {
+    margin: 32px 0;
+  }
+
+  .product-section h3 {
+    font-size: 18px;
+    margin: 24px 0 12px 0;
+    padding: 8px 12px;
+    background: #1f2937;
+    color: white;
+    border-radius: 6px;
+    display: inline-block;
+  }
+
+  .surface-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+
+  .surface-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .surface-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .surface-url {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+    word-break: break-all;
+    background: #f3f4f6;
+    padding: 4px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-top: 4px;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .badge.p0 { background: var(--p0-bg); color: var(--p0); border: 1px solid var(--p0); }
+  .badge.p1 { background: var(--p1-bg); color: var(--p1); border: 1px solid var(--p1); }
+  .badge.p2 { background: var(--p2-bg); color: var(--p2); border: 1px solid var(--p2); }
+
+  .form-info {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    background: #f9fafb;
+    border-radius: 6px;
+  }
+
+  .problem-action {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 12px;
+  }
+
+  .problem-action > div {
+    padding: 14px;
+    border-radius: 8px;
+  }
+
+  .problem {
+    background: var(--p0-bg);
+    border-left: 3px solid var(--p0);
+  }
+
+  .action {
+    background: var(--ok-bg);
+    border-left: 3px solid var(--ok);
+  }
+
+  .problem h4, .action h4 {
+    margin: 0 0 8px 0;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .problem h4 { color: var(--p0); }
+  .action h4 { color: var(--ok); }
+
+  .problem ul, .action ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+  }
+
+  .problem li, .action li { margin-bottom: 6px; }
+
+  .risk-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-right: 4px;
+    margin-top: 4px;
+  }
+
+  .risk-tag.child { background: #fce7f3; color: #9d174d; }
+  .risk-tag.payment { background: #ddd6fe; color: #5b21b6; }
+  .risk-tag.thirdparty { background: #fed7aa; color: #9a3412; }
+  .risk-tag.entrypoint { background: #fecaca; color: #991b1b; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+    font-size: 14px;
+    background: var(--surface);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  th, td {
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  th {
+    background: #f9fafb;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  .pattern-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+
+  .pattern-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+  }
+
+  .pattern-card .num {
+    display: inline-block;
+    width: 28px;
+    height: 28px;
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 28px;
+    font-weight: 700;
+    font-size: 13px;
+    margin-right: 8px;
+  }
+
+  .pattern-card h4 {
+    display: inline;
+    font-size: 14px;
+    margin: 0;
+  }
+
+  .pattern-card p {
+    margin: 8px 0 0 0;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  footer {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 720px) {
+    .problem-action { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+    .summary-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media print {
+    body { background: white; }
+    .surface-card { break-inside: avoid; page-break-inside: avoid; }
+  }
+
+  /* Issue explanation cards */
+  .issue-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 20px;
+    border-left-width: 5px;
+    border-left-style: solid;
+  }
+
+  .issue-card.severity-p0 { border-left-color: var(--p0); }
+  .issue-card.severity-p1 { border-left-color: var(--p1); }
+  .issue-card.severity-p2 { border-left-color: var(--p2); }
+
+  .issue-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 4px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .issue-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  .issue-block {
+    margin: 14px 0;
+    padding: 14px 16px;
+    border-radius: 8px;
+    border-left: 3px solid transparent;
+  }
+
+  .issue-block h5 {
+    margin: 0 0 8px 0;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .issue-block p, .issue-block ul {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .issue-block ul { padding-left: 20px; }
+  .issue-block li { margin-bottom: 6px; }
+
+  .block-what {
+    background: #f9fafb;
+    border-left-color: var(--text-muted);
+  }
+  .block-what h5 { color: var(--text-muted); }
+
+  .block-violation {
+    background: var(--p0-bg);
+    border-left-color: var(--p0);
+  }
+  .block-violation h5 { color: var(--p0); }
+
+  .block-fix {
+    background: var(--ok-bg);
+    border-left-color: var(--ok);
+  }
+  .block-fix h5 { color: var(--ok); }
+
+  .law-tag {
+    display: inline-block;
+    background: white;
+    border: 1px solid var(--p0);
+    color: var(--p0);
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 4px 4px 4px 0;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="label">Permintaan Klarifikasi Komdigi</div>
+  <h1>Temuan Potensi Pelanggaran Pelindungan Data Pribadi</h1>
+  <div class="meta">
+    <span><strong>Nomor Surat:</strong> B-539/DJPRD.2/AI.05.01/05/2026</span>
+    <span><strong>Tanggal Surat:</strong> 4 Mei 2026</span>
+    <span><strong>Pengirim:</strong> Direktorat Jenderal Pengawasan Ruang Digital</span>
+  </div>
+</header>
+
+<div class="alert">
+  <h3>⚠️ Deadline Klarifikasi: 5 Hari Kalender</h3>
+  <p>Klarifikasi harus dikirim ke <strong>pengawasanpdp@komdigi.go.id</strong> (dokumen ber-password). CP: Sdri. Meilisa — 0812-2216-5580.</p>
+</div>
+
+<div class="summary-grid">
+  <div class="summary-card"><div class="num">12</div><div class="label">Surface ditemukan</div></div>
+  <div class="summary-card p0"><div class="num">4</div><div class="label">Prioritas P0 (kritis)</div></div>
+  <div class="summary-card p1"><div class="num">4</div><div class="label">Prioritas P1</div></div>
+  <div class="summary-card p2"><div class="num">4</div><div class="label">Prioritas P2</div></div>
+</div>
+
+<div class="legal-box">
+  <h4>Dasar Hukum yang Dikutip Komdigi</h4>
+  <ul>
+    <li><strong>PP 71/2019 Pasal 14</strong> — Penyelenggaraan Sistem & Transaksi Elektronik</li>
+    <li><strong>UU 27/2022 Pasal 20(2)</strong> — Wajib persetujuan eksplisit dari subjek data pribadi</li>
+    <li><strong>UU 27/2022 Pasal 21(1)</strong> — Wajib menginformasikan tujuan pemrosesan, jangka waktu retensi, dan hak subjek data pribadi</li>
+  </ul>
+</div>
+
+<h2 class="section">Dua Kategori Temuan</h2>
+<div class="pattern-grid">
+  <div class="pattern-card">
+    <span class="num">A</span><h4>Tidak ada explicit consent</h4>
+    <p>1 cacat: form pengumpulan data tidak punya checkbox persetujuan eksplisit untuk pemrosesan data pribadi. (8 surface)</p>
+  </div>
+  <div class="pattern-card">
+    <span class="num">B</span><h4>Tidak ada consent + tidak ada privacy notice</h4>
+    <p>2 cacat: selain tidak ada consent, juga tidak ada pemberitahuan privasi yang menjelaskan tujuan & aktivitas pemrosesan data. (4 surface)</p>
+  </div>
+</div>
+
+<h2 class="section">Detail Per Website</h2>
+
+<!-- ========== SKILL ACADEMY ========== -->
+<div class="product-section">
+  <h3>SKILL ACADEMY</h3>
+
+  <div class="surface-card">
+    <div class="surface-header">
+      <div>
+        <h4 class="surface-title">1. Konsultasi Sekolah Kedinasan</h4>
+        <div class="surface-url">https://program.skillacademy.com/kedinasan</div>
+      </div>
+      <span class="badge p2">P2</span>
+    </div>
+    <div class="form-info">📋 Form: "Konsultasikan Persiapan Seleksi Sekolah Kedinasan GRATIS" — Nama, No HP, Email, Informasi yang ingin didapatkan</div>
+    <div class="problem-action">
+      <div class="problem">
+        <h4>❌ Problem Saat Ini</h4>
+        <ul>
+          <li>Tidak ada checkbox persetujuan pemrosesan data pribadi</li>
+          <li>Tidak ada link Kebijakan Privasi visible di form</li>
+        </ul>
+      </div>
+      <div class="action">
+        <h4>✅ Yang Perlu Dilakukan</h4>
+        <ul>
+          <li>Tambah checkbox <strong>opt-in (default unchecked)</strong> sebelum tombol "Konsultasi Sekarang"</li>
+          <li>Wording: persetujuan eksplisit pemrosesan data + link Kebijakan Privasi</li>
+          <li>Privacy notice singkat inline (tujuan, retensi, hak)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="surface-card">
+    <div class="surface-header">
+      <div>
+        <h4 class="surface-title">2. Konsultasi Seleksi BUMN</h4>
+        <div class="surface-url">https://program.skillacademy.com/bumn</div>
+      </div>
+      <span class="badge p2">P2</span>
+    </div>
+    <div class="form-info">📋 Form: "Konsultasikan Persiapan Seleksi BUMN GRATIS" — struktur identik dengan /kedinasan</div>
+    <div class="problem-action">
+      <div class="problem">
+        <h4>❌ Problem Saat Ini</h4>
+        <ul>
+          <li>Sama dengan /kedinasan: tidak ada consent + privacy notice</li>
+        </ul>
+      </div>
+      <div class="action">
+        <h4>✅ Yang Perlu Dilakukan</h4>
+        <ul>
+          <li>Apply fix yang sama dengan /kedinasan</li>
+          <li>Idealnya pakai <strong>shared component</strong> agar konsisten</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="surface-card">
+    <div class="surface-header">
+      <div>
+        <h4 class="surface-title">3. Aplikasi Mobile Skill Academy</h4>
+        <div class="surface-url">App Skill Academy — Registration page</div>
+      </div>
+      <span class="badge p1">P1</span>
+    </div>
+    <div class="form-info">📋 Form: Registration (Nama Lengkap, Email, No HP, Kata Sandi)</div>
+    <div class="problem-action">
+      <div class="problem">
+        <h4>❌ Problem Saat Ini</h4>
+        <ul>
+          <li>Sudah ada checkbox dengan teks T&C + Privacy Policy</li>
+          <li><strong>Checkbox pre-checked by default</strong> — melanggar prinsip "eksplisit"</li>
+          <li>Consent <strong>bundled</strong> dengan T&C, bukan persetujuan terpisah untuk pemrosesan data</li>
+        </ul>
+      </div>
+      <div class="action">
+        <h4>✅ Yang Perlu Dilakukan</h4>
+        <ul>
+          <li>Ubah default state checkbox menjadi <strong>unchecked</strong></li>
+          <li>Pisahkan: (1) T&C + Privacy Policy, (2) consent eksplisit pemrosesan data</li>
+          <li>Atau 1 checkbox dengan wording yang clearly menyatakan consent untuk <em>pemrosesan data</em></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== ENGLISH ACADEMY ========== -->
+<div class="product-section">
+  <h3>ENGLISH ACADEMY</h3>
+
+  <div class="surface-card">
+    <div class="surface-header">
+      <div>
+        <h4 class="surface-title">4. Corporate Referral Program</h4>
+        <div class="surface-url">https://www.english-academy.id/corporate</div>
+      </div>
+      <span class="badge p2">P2</span>
+    </div>
+    <div class="form-info">📋 Form: Referrer's Name, Contact, Company Name, Industry, HR/L&D Name, WhatsApp</div>
+    <span class="risk-tag thirdparty">Data pihak ketiga</span>
+    <div class="problem-action">
+      <div class="problem">
+        <h4>❌ Problem Saat Ini</h4>
+        <ul>
+          <li>Tidak ada checkbox persetujuan</li>
+          <li>Tidak ada privacy notice</li>
+          <li>Mengumpulkan data pihak ketiga (HR/L&D yang direferralkan)</li>
+        </ul>
+      </div>
+      <div class="action">
+        <h4>✅ Yang Perlu Dilakukan</h4>
+        <ul>
+          <li>Explicit consent checkbox (unchecked default)</li>
+          <li>Wording khusus referral: referrer harus konfirmasi sudah dapat persetujuan dari pihak yang direferralkan</li>
+          <li>Privacy notice (tujuan, retensi, hak subjek data)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="surface-card">
+    <div class="surface-header">
+      <div>
+        <h4 class="surface-title">5. Free Trial Parent</h4>
+        <div class="surface-url">https://www.english-academy.id/free-trial/parent</div>
+      </div>
+      <span class="badge p0">P0</span>
+    </div>
+    <div class="form-info">📋 Form: Nama anak, Usia anak, Email, WhatsApp, Kota, Alasan mendaftarkan anak</div>
+    <span class="risk-tag child">Data anak</span>
+    <div class="problem-action">
+      <div class="problem">
+        <h4>❌ Problem Saat Ini (Kategori B)</h4>
+        <ul>
+          <li>Tidak ada explicit consent</li>
+          <li>Tidak ada privacy notice</li>
+          <li><strong>🚨 Risiko ganda:</strong> kena UU PDP + PP Tunas (Tata Kelola Pelindungan Anak)</li>
+        </ul>
+      </div>
+      <div class="action">
+        <h4>✅ Yang Perlu Dilakukan</h4>
+        <ul>
+          <li>Explicit <strong>parental consent</strong> checkbox (pengisi orang tua, data subject anak)</li>
+          <li>Privacy notice lengkap: tujuan, retensi, hak orang tua sebagai wali, kontak DPO</li>
+          <li>Forward-compatible dengan Parent–Child migration</li>
+          <li>Compliant juga dengan PP Tunas (DPIA, age verification)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== RUANG KERJA ========== -->
+<div class="product-section">
+  <h3>RUANG KERJA</h3>
+
+  <div class="surface-card">
+    <div class="surface-header">
+      <div>
+        <h4 class="surface-title">6. Program Referral Ruang Kerja</h4>
+        <div class="surface-url">https://www.ruangkerja.id/referral</div>
+      </div>
+      <span class="badge p2">P2</span>
+    </div>
+    <div class="form-info">📋 Form: Nama, Email, No HP referrer + data PIC yang direferralkan</div>
+    <span class="risk-tag thirdparty">Data pihak ketiga</span>
+    <div class="problem-action">
+      <div class="problem">
+        <h4>❌ Problem Saat Ini</h4>
+        <ul>
+          <li>Sudah ada checkbox "konfirmasi data benar" dan T&C</li>
+          <li>Tidak ada checkbox khusus untuk consent <strong>pemrosesan data pribadi</strong></li>
+          <li>Mengumpulkan data pihak ketiga (PIC yang direferralkan)</li>
+        </ul>
+      </div>
+      <div class="action">
+        <h4>✅ Yang Perlu Dilakukan</h4>
+        <ul>
+          <li>Tambah checkbox terpisah untuk explicit consent pemrosesan data pribadi</li>
+          <li>Wording: referrer konfirmasi sudah dapat persetujuan dari PIC</li>
+          <li>Privacy notice inline</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== BRAIN ACADEMY ========== -->
+<div class="product-section">
+  <h3>BRAIN ACADEMY</h3>
+
+  <div class="surface-card">
+    <div class="surface-header">
+      <div>
+        <h4 class="surface-title">7. Brain Academy Multi-Year</h4>
+        <div class="surface-url">https://www.brainacademy.id/multi-year#section-formulir</div>
+      </div>
+      <span class="badge p1">P1</span>
+    </div>
+    <div class="form-info">📋 Form: Nama, Kelas, No HP, Nama orang tua, No HP orang tua, Email</div>
+    <span class="risk-tag child">Data anak + orang tua</span>
+    <div class="problem-action">
+      <div class="problem">
+        <h4>❌ Problem Saat Ini</h4>
+        <ul>
+          <li>Tidak ada explicit consent checkbox</li>
+          <li>Tidak ada privacy notice</li>
+          <li><strong>🚨 Mengumpulkan data anak + orang tua sekaligus</strong></li>
+        </ul>
+      </div>
+      <div class="action">
+        <h4>✅ Yang Perlu Dilakukan</h4>
+        <ul>
+          <li>Explicit parental consent checkbox</li>
+          <li>Privacy notice yang menjelaskan pemrosesan data anak</li>
+          <li>Coordinate dengan migrasi Parent–Child</li>
+          <li>Compliant dengan PP Tunas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="surface-card">
+    <div class="surface-header">
+      <div>
+        <h4 class="surface-title">8. Komunitas Orang Tua Cerdas</h4>
+        <div class="surface-url">https://www.brainacademy.id/parents</div>
+      </div>
+      <span class="badge p1">P1</span>
+    </div>
+    <div class="form-info">📋 Form: Nama Orang Tua, No WhatsApp, Email Anak, Kelas Anak</div>
+    <span class="risk-tag child">Data anak</span>
+    <div class="problem-action">
+      <div class="problem">
+        <h4>❌ Problem Saat Ini</h4>
+        <ul>
+          <li>Tidak ada explicit consent</li>
+          <li>Tidak ada privacy notice</li>
+          <li><strong>🚨 Mengumpulkan email anak</strong> — masuk kategori data anak</li>
+        </ul>
+      </div>
+      <div class="action">
+        <h4>✅ Yang Perlu Dilakukan</h4>
+        <ul>
+          <li>Explicit consent + parental consent untuk data anak</li>
+          <li>Privacy notice</li>
+          <li>Pertimbangkan apakah email anak benar-benar diperlukan (data minimization)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== RUANG GURU ========== -->
+<div class="product-section">
+  <h3>RUANG GURU</h3>
+
+  <div class="surface-card">
+    <div class="surface-header">
+      <div>
+        <h4 class="surface-title">9. Login / Registration Ruangguru</h4>
+        <div class="surface-url">https://account.ruangguru.com/login</div>
+      </div>
+      <span class="badge p0">P0</span>
+    </div>
+    <div class="form-info">📋 Form: "Yuk, daftar atau masuk" — No HP atau Email</div>
+    <span class="risk-tag entrypoint">Entry point utama</span>
+    <div class="problem-action">
+      <div class="problem">
+        <h4>❌ Problem Saat Ini (Kategori B)</h4>
+        <ul>
+          <li>Tidak ada explicit consent</li>
+          <li>Tidak ada privacy notice di entry point</li>
+          <li><strong>🚨 Surface paling kritis</strong> — entry point semua user Ruangguru</li>
+        </ul>
+      </div>
+      <div class="action">
+        <h4>✅ Yang Perlu Dilakukan</h4>
+        <ul>
+          <li>Privacy notice prominent di halaman login/register (sebelum "Lanjutkan")</li>
+          <li>Pada flow registration berikutnya: explicit consent checkbox</li>
+          <li>Login flow: minimal informational notice</li>
+          <li><strong>Prioritas P0</strong> — volume tertinggi</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="surface-card">
+    <div class="surface-header">
+      <div>
+        <h4 class="surface-title">10. Pembayaran English Academy Center</h4>
+        <div class="surface-url">https://bayar.ruangguru.com/form?...listFormType=ENGLISHACADEMY</div>
+      </div>
+      <span class="badge p0">P0</span>
+    </div>
+    <div class="form-info">📋 Form: "Isi Formulir Data Siswa" — Nama orang tua/wali, No HP siswa, Email</div>
+    <span class="risk-tag payment">Payment flow</span>
+    <span class="risk-tag child">Data anak</span>
+    <div class="problem-action">
+      <div class="problem">
+        <h4>❌ Problem Saat Ini (Kategori B)</h4>
+        <ul>
+          <li>Tidak ada explicit consent</li>
+          <li>Tidak ada privacy notice</li>
+          <li><strong>🚨 Payment flow + data anak</strong> — risiko ganda: data finansial sensitif + PP Tunas</li>
+        </ul>
+      </div>
+      <div class="action">
+        <h4>✅ Yang Perlu Dilakukan</h4>
+        <ul>
+          <li>Explicit parental consent (pengisi orang tua/wali)</li>
+          <li>Privacy notice spesifik untuk konteks pembayaran (retensi data transaksi, sharing ke payment processor)</li>
+          <li><strong>Prioritas P0</strong> — sensitif: payment + anak</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="surface-card">
+    <div class="surface-header">
+      <div>
+        <h4 class="surface-title">11. Reward Form (Mini Kitab SKD Kedinasan)</h4>
+        <div class="surface-url">https://form.ruangguru.com/form?...&rewardFormSerial=MARFSA87295</div>
+      </div>
+      <span class="badge p1">P1</span>
+    </div>
+    <div class="form-info">📋 Form: Nama, Email, Usia, No HP, Provinsi, Kelas — kemungkinan diisi anak <18</div>
+    <span class="risk-tag child">Mungkin data anak</span>
+    <div class="problem-action">
+      <div class="problem">
+        <h4>❌ Problem Saat Ini</h4>
+        <ul>
+          <li>Sudah ada teks "Mohon baca Kebijakan Privasi… apabila &lt;18 tahun perlu persetujuan orang tua"</li>
+          <li><strong>Tidak ada checkbox</strong> — hanya text disclaimer, tidak memenuhi syarat "eksplisit"</li>
+          <li>Tidak ada mekanisme verifikasi parental consent untuk &lt;18 tahun</li>
+        </ul>
+      </div>
+      <div class="action">
+        <h4>✅ Yang Perlu Dilakukan</h4>
+        <ul>
+          <li>Tambah explicit consent checkbox (unchecked default)</li>
+          <li>Conditional flow: jika usia &lt;18, munculkan field/proses parental consent</li>
+          <li>Mekanisme parental consent yang lebih kuat dari sekedar disclaimer</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="surface-card">
+    <div class="surface-header">
+      <div>
+        <h4 class="surface-title">12. Aplikasi Mobile Ruangguru</h4>
+        <div class="surface-url">App Ruangguru — Registration entry</div>
+      </div>
+      <span class="badge p0">P0</span>
+    </div>
+    <div class="form-info">📋 Form: "Yuk, daftar di Ruangguru. GRATIS!" — No HP atau Email</div>
+    <span class="risk-tag entrypoint">Entry point mobile</span>
+    <div class="problem-action">
+      <div class="problem">
+        <h4>❌ Problem Saat Ini (Kategori B)</h4>
+        <ul>
+          <li>Tidak ada explicit consent</li>
+          <li>Tidak ada privacy notice di registration entry</li>
+          <li><strong>🚨 Surface paling kritis di mobile</strong> — entry point app utama</li>
+        </ul>
+      </div>
+      <div class="action">
+        <h4>✅ Yang Perlu Dilakukan</h4>
+        <ul>
+          <li>Privacy notice prominent di registration screen</li>
+          <li>Explicit consent pada step berikutnya (sebelum data tersimpan)</li>
+          <li>Konsisten dengan account.ruangguru.com (cross-platform parity)</li>
+          <li><strong>Prioritas P0</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== GLOSSARY / PENJELASAN ISSUE ========== -->
+<h2 class="section">Penjelasan Tiap Jenis Issue</h2>
+<p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">
+  Sebelum membaca matriks prioritas di bawah, berikut penjelasan tiap istilah issue yang muncul. Tujuannya supaya tim engineering & product punya pemahaman yang sama tentang <em>apa</em> masalahnya dan <em>apa</em> standar fix-nya.
+</p>
+
+<!-- Issue 1: No Consent -->
+<div class="surface-card" style="border-left: 4px solid var(--p0);">
+  <div class="surface-header">
+    <div>
+      <h4 class="surface-title">🔴 "No Consent" — Tidak ada persetujuan eksplisit</h4>
+      <div class="surface-url">Dasar hukum: UU PDP Pasal 20 ayat (2)</div>
+    </div>
+  </div>
+  <div class="form-info">
+    <strong>Definisi:</strong> Form pengumpulan data tidak memiliki mekanisme yang membuat user secara <em>sadar dan aktif</em> menyetujui pemrosesan data pribadinya. User submit form, data masuk ke sistem, tanpa pernah ada tahap "saya setuju".
+  </div>
+  <div class="problem-action">
+    <div class="problem">
+      <h4>❌ Apa yang Salah</h4>
+      <ul>
+        <li>Form punya tombol "Submit / Daftar / Konsultasi Sekarang" tanpa checkbox persetujuan</li>
+        <li>Atau ada teks "dengan submit form ini Anda setuju..." — ini <strong>implicit</strong>, tidak memenuhi syarat eksplisit</li>
+        <li>UU PDP butuh user melakukan tindakan <em>positif</em> (tick checkbox) untuk menyatakan persetujuan</li>
+        <li>Persetujuan harus <strong>spesifik untuk pemrosesan data pribadi</strong>, bukan dibundel dengan T&C</li>
+      </ul>
+    </div>
+    <div class="action">
+      <h4>✅ Standar Fix</h4>
+      <ul>
+        <li>Tambah <strong>checkbox terpisah</strong>, default <strong>unchecked</strong></li>
+        <li>Wording contoh: <em>"Saya menyetujui pemrosesan data pribadi saya oleh PT Ruang Raya Indonesia sesuai dengan <a href='#'>Kebijakan Privasi</a> untuk tujuan [tujuan spesifik]."</em></li>
+        <li>Tombol submit harus <strong>disabled</strong> sampai checkbox di-tick</li>
+        <li>Simpan record consent: <em>kapan, dari mana, versi privacy policy mana</em> (untuk audit trail)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Issue 2: No Notice -->
+<div class="surface-card" style="border-left: 4px solid var(--p0);">
+  <div class="surface-header">
+    <div>
+      <h4 class="surface-title">🔴 "No Notice" — Tidak ada pemberitahuan privasi</h4>
+      <div class="surface-url">Dasar hukum: UU PDP Pasal 21 ayat (1)</div>
+    </div>
+  </div>
+  <div class="form-info">
+    <strong>Definisi:</strong> Form tidak memberitahu user <em>apa</em> yang akan dilakukan dengan datanya. UU PDP mewajibkan informasi minimal: tujuan pemrosesan, jenis data yang dikumpulkan, jangka waktu retensi, dan hak-hak subjek data.
+  </div>
+  <div class="problem-action">
+    <div class="problem">
+      <h4>❌ Apa yang Salah</h4>
+      <ul>
+        <li>Form hanya minta data tanpa menjelaskan <strong>untuk apa</strong></li>
+        <li>Tidak ada link visible ke Kebijakan Privasi di halaman form</li>
+        <li>User tidak tahu data akan disimpan berapa lama</li>
+        <li>User tidak tahu haknya (akses, koreksi, hapus, tarik consent)</li>
+      </ul>
+    </div>
+    <div class="action">
+      <h4>✅ Standar Fix</h4>
+      <ul>
+        <li><strong>Privacy notice singkat inline</strong> di form (sebelum tombol submit), berisi:
+          <ul>
+            <li>Tujuan pemrosesan: "Data digunakan untuk konsultasi/registrasi/pembayaran..."</li>
+            <li>Jenis data: nama, kontak, dst.</li>
+            <li>Retensi: "Disimpan selama X bulan/tahun setelah..."</li>
+            <li>Hak subjek data: "Anda berhak akses, koreksi, hapus, tarik consent"</li>
+            <li>Kontak DPO: <em>dpo@ruangguru.com</em> atau sejenisnya</li>
+          </ul>
+        </li>
+        <li><strong>Link ke Kebijakan Privasi lengkap</strong> yang prominent (bukan hanya footer)</li>
+        <li>Bahasa harus <strong>mudah dipahami</strong>, hindari legalese</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Issue 3: Pre-checked / Bundled -->
+<div class="surface-card" style="border-left: 4px solid var(--p1);">
+  <div class="surface-header">
+    <div>
+      <h4 class="surface-title">🟠 "Pre-checked + Bundled Consent" — Sudah dicentang otomatis & digabung dengan T&C</h4>
+      <div class="surface-url">Surface terdampak: App Skill Academy (registration page)</div>
+    </div>
+  </div>
+  <div class="form-info">
+    <strong>Definisi:</strong> Form sudah punya checkbox, tapi (1) <strong>default-nya tercentang</strong>, dan (2) checkbox itu mencakup banyak hal sekaligus (T&C + Privacy Policy + consent pemrosesan data).
+  </div>
+  <div class="problem-action">
+    <div class="problem">
+      <h4>❌ Apa yang Salah</h4>
+      <ul>
+        <li><strong>Pre-checked:</strong> User tidak melakukan tindakan apa-apa untuk setuju — defaultnya sudah setuju. Ini bertentangan dengan prinsip "eksplisit" — UU PDP & GDPR sama-sama melarang</li>
+        <li><strong>Bundled:</strong> Wording "menyetujui Ketentuan Penggunaan dan Kebijakan Privasi" mencampur (a) terms of service, (b) privacy policy, (c) consent pemrosesan data — user tidak bisa setuju sebagian saja</li>
+        <li>UU PDP Pasal 22 mensyaratkan persetujuan <strong>spesifik</strong> per tujuan pemrosesan</li>
+      </ul>
+    </div>
+    <div class="action">
+      <h4>✅ Standar Fix</h4>
+      <ul>
+        <li><strong>Default unchecked</strong> — user harus aktif menekan checkbox</li>
+        <li><strong>Pisahkan checkbox</strong>:
+          <ul>
+            <li>Checkbox 1 (wajib): "Saya menyetujui Ketentuan Penggunaan"</li>
+            <li>Checkbox 2 (wajib): "Saya menyetujui pemrosesan data pribadi sesuai Kebijakan Privasi"</li>
+            <li>Checkbox 3 (opsional): consent untuk marketing/komunikasi promosi</li>
+          </ul>
+        </li>
+        <li>User bisa membatalkan/menarik consent dengan mudah di kemudian hari</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Issue 4: Disclaimer only -->
+<div class="surface-card" style="border-left: 4px solid var(--p1);">
+  <div class="surface-header">
+    <div>
+      <h4 class="surface-title">🟠 "Disclaimer Only, No Checkbox" — Hanya tulisan, tidak ada checkbox</h4>
+      <div class="surface-url">Surface terdampak: form.ruangguru.com (reward form)</div>
+    </div>
+  </div>
+  <div class="form-info">
+    <strong>Definisi:</strong> Form punya text disclaimer (contoh: "Mohon baca Kebijakan Privasi Kami…apabila &lt;18 tahun perlu persetujuan orang tua"), tapi tidak ada mekanisme di mana user secara aktif konfirmasi membacanya.
+  </div>
+  <div class="problem-action">
+    <div class="problem">
+      <h4>❌ Apa yang Salah</h4>
+      <ul>
+        <li>Text disclaimer = <strong>passive notice</strong>, bukan <strong>active consent</strong></li>
+        <li>User bisa scroll lewat tanpa membaca, tetap submit form</li>
+        <li>Tidak ada bukti user pernah "setuju" — kalau ada audit/komplain, tidak ada record</li>
+        <li>Untuk usia &lt;18: hanya bilang "perlu persetujuan orang tua" tapi tidak ada mekanisme verifikasinya</li>
+      </ul>
+    </div>
+    <div class="action">
+      <h4>✅ Standar Fix</h4>
+      <ul>
+        <li>Convert text disclaimer menjadi <strong>checkbox aktif</strong></li>
+        <li>Untuk usia &lt;18 yang submit form: <strong>conditional flow</strong>
+          <ul>
+            <li>Jika field "Usia" diisi &lt;18 → munculkan field tambahan: nama orang tua, kontak orang tua, checkbox parental consent</li>
+            <li>Atau: kirim email/WA verifikasi ke orang tua sebelum data anak diproses</li>
+          </ul>
+        </li>
+        <li>Simpan record consent dengan timestamp & versi</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Issue 5: 3rd party data -->
+<div class="surface-card" style="border-left: 4px solid var(--p2);">
+  <div class="surface-header">
+    <div>
+      <h4 class="surface-title">🟡 "3rd Party Data" — Form mengumpulkan data orang lain</h4>
+      <div class="surface-url">Surface terdampak: EA Corporate Referral, Ruang Kerja Referral</div>
+    </div>
+  </div>
+  <div class="form-info">
+    <strong>Definisi:</strong> Form referral di mana <em>pengisi (referrer)</em> memasukkan data <em>orang lain (referee)</em>. Misal: HR/L&D yang direferralkan, kolega perusahaan, dll. Subjek data sebenarnya bukan yang submit form.
+  </div>
+  <div class="problem-action">
+    <div class="problem">
+      <h4>❌ Apa yang Salah</h4>
+      <ul>
+        <li>Referrer setuju atas namanya sendiri, tapi data yang dimasukkan adalah <strong>milik orang lain</strong> yang belum tentu sudah setuju</li>
+        <li>UU PDP butuh consent dari <strong>subjek data</strong>, bukan dari pihak yang mengumpulkan</li>
+        <li>Risiko: orang yang direferralkan bisa komplain karena data kontaknya digunakan tanpa izin</li>
+      </ul>
+    </div>
+    <div class="action">
+      <h4>✅ Standar Fix</h4>
+      <ul>
+        <li>Tambah <strong>declaration checkbox</strong> untuk referrer: <em>"Saya menyatakan telah mendapatkan persetujuan dari pihak yang saya rekomendasikan untuk membagikan data kontaknya kepada Ruangguru."</em></li>
+        <li>Saat Ruangguru pertama kali kontak referee: <strong>kirim notifikasi</strong> menjelaskan dari mana data didapat + opsi opt-out</li>
+        <li>Pertimbangkan: apakah benar perlu mengumpulkan data referee di awal, atau cukup data referrer dulu?</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Issue 6: Data anak -->
+<div class="surface-card" style="border-left: 4px solid var(--p0);">
+  <div class="surface-header">
+    <div>
+      <h4 class="surface-title">🔴 "Data Anak" — Form mengumpulkan data subjek di bawah 18 tahun</h4>
+      <div class="surface-url">Dasar hukum: UU PDP Pasal 25 + PP Tunas (Tata Kelola Pelindungan Anak dalam PSE)</div>
+    </div>
+  </div>
+  <div class="form-info">
+    <strong>Definisi:</strong> Form di mana subjek data adalah anak (&lt;18 tahun) — baik yang langsung diisi anak, maupun yang diisi orang tua tentang anak. Contoh: free-trial Brain Academy, EA parent, multi-year, bayar EA, reward form Skill Academy SKD.
+  </div>
+  <div class="problem-action">
+    <div class="problem">
+      <h4>❌ Apa yang Salah</h4>
+      <ul>
+        <li>Anak <strong>tidak bisa memberikan consent yang sah</strong> menurut UU PDP — harus orang tua/wali</li>
+        <li>Risiko ganda: kena UU PDP <strong>+</strong> PP Tunas (yang lebih ketat)</li>
+        <li>PP Tunas mensyaratkan: DPIA, age verification, parental consent mechanism, privacy notice yang dipahami anak</li>
+        <li>Form Brain Academy "Komunitas Orang Tua" minta <em>email anak</em> — pertanyaan: apakah benar perlu?</li>
+      </ul>
+    </div>
+    <div class="action">
+      <h4>✅ Standar Fix</h4>
+      <ul>
+        <li><strong>Parental consent mechanism</strong> — bukan sekedar checkbox biasa:
+          <ul>
+            <li>Verifikasi pengisi adalah orang tua (mis: kontak verifikasi email/WA)</li>
+            <li>Wording yang clearly menyatakan "saya sebagai orang tua/wali menyetujui..."</li>
+          </ul>
+        </li>
+        <li><strong>Age verification</strong>: tanya usia di awal, kalau &lt;18 langsung redirect ke flow parental consent</li>
+        <li><strong>DPIA (Data Protection Impact Assessment)</strong> per produk yang melibatkan anak</li>
+        <li><strong>Data minimization</strong>: hanya kumpulkan data anak yang benar-benar perlu</li>
+        <li><strong>Forward-compatible</strong> dengan migrasi Parent–Child account model</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Issue 7: Entry point -->
+<div class="surface-card" style="border-left: 4px solid var(--p0);">
+  <div class="surface-header">
+    <div>
+      <h4 class="surface-title">🔴 "Entry Point" — Login/registration utama</h4>
+      <div class="surface-url">Surface terdampak: account.ruangguru.com, App Ruangguru, App Skill Academy</div>
+    </div>
+  </div>
+  <div class="form-info">
+    <strong>Definisi:</strong> Halaman/screen pertama di mana user masuk ke ekosistem produk. Volume traffic-nya sangat tinggi, dan ini surface yang paling visible ke regulator (Komdigi).
+  </div>
+  <div class="problem-action">
+    <div class="problem">
+      <h4>❌ Apa yang Salah</h4>
+      <ul>
+        <li>Halaman login/register hanya minta No HP/email tanpa privacy notice</li>
+        <li>Kalau Komdigi cek: ini surface pertama yang mereka lihat → impression buruk</li>
+        <li>Volume tinggi = banyak user yang datanya diproses tanpa consent yang valid</li>
+      </ul>
+    </div>
+    <div class="action">
+      <h4>✅ Standar Fix</h4>
+      <ul>
+        <li>Untuk <strong>login</strong> (user existing): minimal informational notice "Pemrosesan data tunduk pada Kebijakan Privasi"</li>
+        <li>Untuk <strong>registration</strong> (user baru): full explicit consent flow + privacy notice</li>
+        <li><strong>Cross-platform parity</strong>: app & web harus konsisten — kalau di web ada checkbox, di mobile harus juga</li>
+        <li>Highest priority untuk perbaikan karena risiko tertinggi</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ========== LEGEND JENIS ISSUE ========== -->
+<h2 class="section">Penjelasan Jenis Issue di Matriks</h2>
+<p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">
+  Kolom <strong>Problem</strong> di matriks bawah memakai istilah-istilah pendek (mis. "No consent + no notice + anak"). Tabel berikut menjelaskan tiap istilah secara ringkas: <em>apa</em> masalahnya, <em>pasal apa</em> yang dilanggar, dan <em>apa</em> yang perlu dilakukan untuk fix-nya. Detail panjang ada di section "Penjelasan Tiap Jenis Issue" di atas.
+</p>
+
+<h3 style="font-size: 15px; margin: 20px 0 8px 0; color: var(--text);">Issue inti — pelanggaran teknis pada form</h3>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 16%;">Istilah</th>
+      <th style="width: 30%;">Apa Masalahnya</th>
+      <th style="width: 22%;">Melanggar</th>
+      <th style="width: 32%;">Yang Perlu Dilakukan</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>No consent</strong></td>
+      <td>Form sama sekali tidak punya checkbox persetujuan. User submit → data langsung masuk, tanpa tindakan "setuju" yang aktif. Teks "dengan submit Anda setuju…" tidak dihitung karena <em>implicit</em>.</td>
+      <td>UU 27/2022 <strong>Pasal 20 ayat (2)</strong> — wajib persetujuan <em>eksplisit</em> dari subjek data pribadi.</td>
+      <td>
+        Tambah <strong>checkbox terpisah, default unchecked</strong>; tombol submit di-disable sampai dicentang; simpan record consent (timestamp, IP, versi Kebijakan Privasi) untuk audit trail.
+        <div style="margin-top:10px; padding:10px 12px; background:var(--accent-bg); border-left:3px solid var(--accent); border-radius:3px; font-size:13px;">
+          <div style="color:var(--accent); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px;">📝 Contoh wording checkbox</div>
+          <em>"Saya menyetujui pemrosesan data pribadi saya (nama, no HP, email) oleh PT Ruang Raya Indonesia untuk keperluan [registrasi akun / konsultasi / dst.] sesuai dengan <a href="#">Kebijakan Privasi</a>."</em>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>No notice</strong></td>
+      <td>Form tidak memberitahu user <em>tujuan</em> pemrosesan, <em>jenis</em> data yang dikumpulkan, <em>jangka waktu</em> retensi, dan <em>hak-hak</em> subjek data. User tidak tahu data akan dipakai untuk apa.</td>
+      <td>UU 27/2022 <strong>Pasal 21 ayat (1)</strong> — wajib menginformasikan tujuan, retensi, dan hak subjek data.</td>
+      <td>
+        <strong>Privacy notice singkat inline</strong> sebelum tombol submit (tujuan + jenis data + retensi + hak + kontak DPO) + link prominent ke Kebijakan Privasi lengkap. Bahasa mudah dipahami.
+        <div style="margin-top:10px; padding:10px 12px; background:var(--accent-bg); border-left:3px solid var(--accent); border-radius:3px; font-size:13px;">
+          <div style="color:var(--accent); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px;">📝 Contoh wording inline notice</div>
+          <em>"Data yang Anda kirim (nama, email, no HP) akan diproses oleh PT Ruang Raya Indonesia untuk [tujuan spesifik] dan disimpan selama [durasi, mis. 24 bulan sejak akun terakhir aktif]. Anda berhak mengakses, mengoreksi, menghapus, atau menarik persetujuan kapan saja melalui <a href="mailto:dpo@ruangguru.com">dpo@ruangguru.com</a>. Selengkapnya: <a href="#">Kebijakan Privasi</a>."</em>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Pre-checked + bundled consent</strong></td>
+      <td>Ada checkbox, tapi (1) default-nya <em>sudah tercentang</em>, dan (2) wording-nya mencampur T&amp;C + Privacy Policy + consent pemrosesan jadi satu — user tidak bisa setuju sebagian saja.</td>
+      <td>UU 27/2022 <strong>Pasal 20(2)</strong> (eksplisit) + <strong>Pasal 22</strong> (spesifik per tujuan pemrosesan).</td>
+      <td>
+        <strong>Default unchecked</strong>; pecah jadi minimal 2 checkbox: (1) T&amp;C, (2) pemrosesan data sesuai Kebijakan Privasi. Marketing/promosi → checkbox terpisah dan opsional. Sediakan jalur tarik consent.
+        <div style="margin-top:10px; padding:10px 12px; background:var(--accent-bg); border-left:3px solid var(--accent); border-radius:3px; font-size:13px;">
+          <div style="color:var(--accent); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px;">📝 Contoh wording (3 checkbox terpisah)</div>
+          <div style="margin-bottom:4px;">☐ <em>"Saya telah membaca dan menyetujui <a href="#">Ketentuan Penggunaan</a>."</em> <span style="color:var(--p0); font-size:11px;">(wajib)</span></div>
+          <div style="margin-bottom:4px;">☐ <em>"Saya menyetujui pemrosesan data pribadi saya oleh PT Ruang Raya Indonesia sesuai <a href="#">Kebijakan Privasi</a> untuk keperluan layanan/akun."</em> <span style="color:var(--p0); font-size:11px;">(wajib)</span></div>
+          <div>☐ <em>"Saya bersedia menerima komunikasi promosi/marketing dari Ruangguru via email dan WhatsApp."</em> <span style="color:var(--ok); font-size:11px;">(opsional)</span></div>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Disclaimer only, no checkbox</strong></td>
+      <td>Form punya teks pasif (mis. "Mohon baca Kebijakan Privasi… apabila &lt;18 tahun perlu persetujuan orang tua") tapi tidak ada mekanisme aktif untuk konfirmasi. User scroll lewat, tetap submit.</td>
+      <td>UU 27/2022 <strong>Pasal 20(2)</strong> — passive notice ≠ active consent, tidak memenuhi syarat eksplisit.</td>
+      <td>
+        Convert teks disclaimer menjadi <strong>checkbox aktif</strong>. Kalau menyebut "&lt;18 perlu izin ortu" → tambahkan <em>conditional flow</em>: tanya usia, kalau &lt;18 munculkan field ortu + verifikasi.
+        <div style="margin-top:10px; padding:10px 12px; background:var(--accent-bg); border-left:3px solid var(--accent); border-radius:3px; font-size:13px;">
+          <div style="color:var(--accent); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px;">📝 Contoh wording checkbox aktif</div>
+          <div style="margin-bottom:6px;">☐ <em>"Saya telah membaca <a href="#">Kebijakan Privasi</a> dan menyetujui pemrosesan data pribadi saya oleh PT Ruang Raya Indonesia. Apabila usia saya di bawah 18 tahun, saya menyatakan telah memperoleh persetujuan orang tua/wali."</em></div>
+          <div style="color:var(--accent); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; margin:8px 0 6px 0;">📝 Bila usia &lt;18 → munculkan field ortu</div>
+          <em>"Saya, [Nama Orang Tua/Wali], sebagai orang tua/wali sah dari [Nama Anak], menyetujui pemrosesan data pribadi anak saya oleh PT Ruang Raya Indonesia sesuai <a href="#">Kebijakan Privasi</a>."</em>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>3rd party</strong> (referral)</td>
+      <td>Pengisi (referrer) memasukkan data <em>orang lain</em> (kolega, HR yang direferralkan). Subjek data sebenarnya tidak pernah memberi izin, dan tidak tahu datanya dikumpulkan.</td>
+      <td>UU 27/2022 <strong>Pasal 20(2)</strong> — consent harus dari <em>subjek data</em>, bukan dari pihak yang mengumpulkan.</td>
+      <td>
+        Declaration checkbox untuk referrer ("saya sudah dapat izin dari yang saya rekomendasikan"); saat Ruangguru first contact ke referee → kirim notifikasi sumber data + opsi opt-out yang mudah.
+        <div style="margin-top:10px; padding:10px 12px; background:var(--accent-bg); border-left:3px solid var(--accent); border-radius:3px; font-size:13px;">
+          <div style="color:var(--accent); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px;">📝 Wording declaration referrer (di form)</div>
+          <div style="margin-bottom:6px;">☐ <em>"Saya menyatakan telah memperoleh persetujuan dari pihak yang saya rekomendasikan untuk membagikan data kontaknya kepada PT Ruang Raya Indonesia, dan saya bertanggung jawab atas keabsahan persetujuan tersebut."</em></div>
+          <div style="color:var(--accent); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; margin:8px 0 6px 0;">📝 Wording first-contact ke referee (email/WA)</div>
+          <em>"Halo [Nama Referee], data kontak Anda kami terima dari [Nama Referrer] terkait [program/layanan]. Kami akan menggunakan data Anda hanya untuk keperluan ini sesuai <a href="#">Kebijakan Privasi</a>. Jika tidak berkenan dihubungi, klik <a href="#">di sini untuk opt-out</a>."</em>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>No PDP-specific consent</strong></td>
+      <td>Form punya persetujuan generik (mis. "saya setuju ikut program/referral") tapi tidak ada consent yang <em>spesifik untuk pemrosesan data pribadi</em> sesuai UU PDP. Setuju program ≠ setuju data dikelola.</td>
+      <td>UU 27/2022 <strong>Pasal 20(2)</strong> + <strong>Pasal 22</strong> — consent wajib spesifik per tujuan pemrosesan data.</td>
+      <td>
+        Tambah checkbox <em>PDP-specific</em> terpisah dari persetujuan program/T&amp;C; sebut UU PDP dan link ke Kebijakan Privasi secara eksplisit di wording-nya.
+        <div style="margin-top:10px; padding:10px 12px; background:var(--accent-bg); border-left:3px solid var(--accent); border-radius:3px; font-size:13px;">
+          <div style="color:var(--accent); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px;">📝 Contoh wording PDP-specific</div>
+          <div style="margin-bottom:4px;">☐ <em>"Saya menyetujui keikutsertaan dalam [program/referral]."</em> <span style="color:var(--text-muted); font-size:11px;">(persetujuan program — sudah ada)</span></div>
+          <div>☐ <em>"Saya menyetujui pemrosesan data pribadi saya oleh PT Ruang Raya Indonesia sesuai dengan UU 27/2022 tentang Pelindungan Data Pribadi dan <a href="#">Kebijakan Privasi</a>, untuk keperluan pelaksanaan program ini."</em> <span style="color:var(--p0); font-size:11px;">(checkbox baru — wajib)</span></div>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 style="font-size: 15px; margin: 24px 0 8px 0; color: var(--text);">Aggravator — konteks yang menaikkan severity</h3>
+<p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
+  Istilah-istilah berikut bukan pelanggaran berdiri-sendiri, tapi ketika muncul bersama issue inti di atas, severity-nya otomatis naik (biasanya jadi P0).
+</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 16%;">Istilah</th>
+      <th style="width: 30%;">Apa Masalahnya</th>
+      <th style="width: 22%;">Melanggar</th>
+      <th style="width: 32%;">Yang Perlu Dilakukan</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>anak</strong> / <strong>email anak</strong></td>
+      <td>Form mengumpulkan data subjek &lt;18 tahun (langsung dari anak atau dari orang tua tentang anak). Anak <em>tidak bisa</em> memberikan consent yang sah; harus orang tua/wali.</td>
+      <td>UU 27/2022 <strong>Pasal 25</strong> + <strong>PP Tunas</strong> (Tata Kelola Pelindungan Anak dalam Penyelenggaraan Sistem Elektronik) — yang lebih ketat dari UU PDP biasa.</td>
+      <td>
+        <strong>Parental consent mechanism</strong> dengan verifikasi ortu (email/WA); <strong>age verification</strong> di awal flow; <strong>DPIA</strong> per produk yang melibatkan anak; <strong>data minimization</strong>; wording forward-compatible dengan migrasi Parent–Child account.
+        <div style="margin-top:10px; padding:10px 12px; background:var(--accent-bg); border-left:3px solid var(--accent); border-radius:3px; font-size:13px;">
+          <div style="color:var(--accent); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px;">📝 Age gate (di awal form)</div>
+          <div style="margin-bottom:6px;"><em>"Berapa usia [calon siswa/anak]?"</em> → kalau &lt;18, redirect ke flow parental consent.</div>
+          <div style="color:var(--accent); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; margin:8px 0 6px 0;">📝 Wording parental consent</div>
+          <div style="margin-bottom:6px;">☐ <em>"Saya, [Nama Orang Tua/Wali], sebagai orang tua/wali sah dari [Nama Anak], menyetujui pengumpulan dan pemrosesan data pribadi anak saya oleh PT Ruang Raya Indonesia untuk keperluan [program/layanan spesifik] sesuai <a href="#">Kebijakan Privasi</a>. Saya memahami hak-hak saya sebagai wali sesuai UU 27/2022 dan PP Tunas, termasuk hak untuk menarik persetujuan ini kapan saja."</em></div>
+          <div style="color:var(--accent); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; margin:8px 0 6px 0;">📝 Verifikasi ortu (OTP email/WA)</div>
+          <em>"Hai [Nama Ortu], untuk memverifikasi persetujuan Anda atas pengumpulan data anak ([Nama Anak]) terkait [program], masukkan kode OTP berikut di form pendaftaran: <strong>123456</strong>. Kode berlaku 10 menit. Jika Anda tidak melakukan pendaftaran ini, abaikan pesan ini."</em>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>payment</strong></td>
+      <td>Form berada di alur pembayaran → mengumpulkan <em>data finansial sensitif</em> (No HP, identitas pembayar, kadang juga data anak yang dibayar). Volume transaksi tinggi.</td>
+      <td>UU PDP kategori <em>data spesifik/sensitif</em> + (kalau ada anak) Pasal 25 + PP Tunas. Risiko tambahan: kepatuhan PCI/payment.</td>
+      <td>
+        Semua fix issue inti di atas, plus: audit trail consent <em>per transaksi</em>; retensi data pembayaran sesuai aturan; pisahkan consent pemrosesan data dari otorisasi pembayaran. Otomatis P0.
+        <div style="margin-top:10px; padding:10px 12px; background:var(--accent-bg); border-left:3px solid var(--accent); border-radius:3px; font-size:13px;">
+          <div style="color:var(--accent); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px;">📝 Wording payment (2 checkbox terpisah)</div>
+          <div style="margin-bottom:4px;">☐ <em>"Saya menyetujui pemrosesan data pribadi saya (nama, no HP, email, identitas pembayar) oleh PT Ruang Raya Indonesia sesuai <a href="#">Kebijakan Privasi</a>, termasuk pengiriman ke <em>payment gateway</em> [nama provider] untuk pemrosesan transaksi."</em> <span style="color:var(--p0); font-size:11px;">(wajib)</span></div>
+          <div>☐ <em>"Saya mengotorisasi transaksi pembayaran sebesar [Rp X] untuk [nama paket/program] dan memahami bahwa riwayat transaksi akan disimpan sesuai ketentuan keuangan dan perpajakan yang berlaku."</em> <span style="color:var(--p0); font-size:11px;">(wajib)</span></div>
+          <div style="color:var(--accent); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; margin:8px 0 6px 0;">📝 Bila pembayaran untuk anak — tambahkan</div>
+          <em>"Saya, [Nama Pembayar], adalah orang tua/wali sah dari [Nama Anak] dan menyetujui pemrosesan data anak saya terkait pembayaran ini sesuai UU 27/2022 dan PP Tunas."</em>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>auth entry</strong> (login/register utama)</td>
+      <td>Surface dengan volume traffic <em>paling tinggi</em> dan paling visible ke regulator. Saat ini hanya minta No HP/email tanpa privacy notice apa pun.</td>
+      <td>UU 27/2022 <strong>Pasal 21(1)</strong> (notice) + <strong>Pasal 20(2)</strong> (consent untuk akun baru). Impression buruk kalau Komdigi cek pertama kali.</td>
+      <td>
+        <strong>Login</strong> (existing user): minimal informational notice. <strong>Registration</strong> (user baru): full explicit consent flow + privacy notice. Web ↔ mobile app harus <em>konsisten</em> (cross-platform parity).
+        <div style="margin-top:10px; padding:10px 12px; background:var(--accent-bg); border-left:3px solid var(--accent); border-radius:3px; font-size:13px;">
+          <div style="color:var(--accent); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px;">📝 Wording untuk halaman LOGIN (existing user)</div>
+          <div style="margin-bottom:6px;"><em>"Dengan masuk, Anda mengonfirmasi bahwa pemrosesan data Anda tunduk pada <a href="#">Kebijakan Privasi</a> Ruangguru."</em> <span style="color:var(--text-muted); font-size:11px;">(informational notice — tidak perlu checkbox)</span></div>
+          <div style="color:var(--accent); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; margin:8px 0 6px 0;">📝 Wording untuk halaman REGISTRATION (user baru)</div>
+          <div style="margin-bottom:4px;">☐ <em>"Saya telah membaca dan menyetujui <a href="#">Ketentuan Penggunaan</a>."</em> <span style="color:var(--p0); font-size:11px;">(wajib)</span></div>
+          <div style="margin-bottom:4px;">☐ <em>"Saya menyetujui pemrosesan data pribadi saya (nama, no HP, email) oleh PT Ruang Raya Indonesia untuk pembuatan akun dan layanan terkait, sesuai <a href="#">Kebijakan Privasi</a>."</em> <span style="color:var(--p0); font-size:11px;">(wajib)</span></div>
+          <div>☐ <em>"Saya bersedia menerima informasi promosi dari Ruangguru."</em> <span style="color:var(--ok); font-size:11px;">(opsional)</span></div>
+          <div style="color:var(--accent); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; margin:8px 0 6px 0;">📝 Inline notice di atas tombol Daftar</div>
+          <em>"Data Anda akan diproses untuk pembuatan akun dan disimpan selama akun aktif + 24 bulan setelah penutupan. Anda berhak akses, koreksi, hapus, atau tarik consent kapan saja via <a href="mailto:dpo@ruangguru.com">dpo@ruangguru.com</a>."</em>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ========== MATRIKS PRIORITAS ========== -->
+<h2 class="section">Matriks Prioritas</h2>
+<p style="font-size: 13px; color: var(--text-muted); margin: -8px 0 16px 0;">
+  Cara membaca: kombinasi istilah di kolom Problem (mis. "No consent + no notice + anak") = tiap istilah dijabarkan di tabel di atas. Severity = jumlah issue yang berlaku + ada/tidaknya aggravator.
+</p>
+<table>
+  <thead>
+    <tr>
+      <th>#</th><th>Surface</th><th>Problem</th><th>Prioritas</th><th>PIC</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>9</td><td>account.ruangguru.com/login</td><td>No consent + no notice</td><td><span class="badge p0">P0</span></td><td>RG core</td></tr>
+    <tr><td>10</td><td>bayar.ruangguru.com/form</td><td>No consent + no notice + payment + anak</td><td><span class="badge p0">P0</span></td><td>RG payment</td></tr>
+    <tr><td>12</td><td>App Ruangguru</td><td>No consent + no notice</td><td><span class="badge p0">P0</span></td><td>RG mobile</td></tr>
+    <tr><td>5</td><td>english-academy.id/free-trial/parent</td><td>No consent + no notice + anak</td><td><span class="badge p0">P0</span></td><td>EA team</td></tr>
+    <tr><td>3</td><td>App Skill Academy</td><td>Pre-checked + bundled consent</td><td><span class="badge p1">P1</span></td><td>SA mobile</td></tr>
+    <tr><td>7</td><td>brainacademy.id/multi-year</td><td>No consent + anak</td><td><span class="badge p1">P1</span></td><td>BA team</td></tr>
+    <tr><td>8</td><td>brainacademy.id/parents</td><td>No consent + email anak</td><td><span class="badge p1">P1</span></td><td>BA team</td></tr>
+    <tr><td>11</td><td>form.ruangguru.com (reward)</td><td>Disclaimer only, no checkbox</td><td><span class="badge p1">P1</span></td><td>SA/RG growth</td></tr>
+    <tr><td>1</td><td>program.skillacademy.com/kedinasan</td><td>No consent</td><td><span class="badge p2">P2</span></td><td>SA team</td></tr>
+    <tr><td>2</td><td>program.skillacademy.com/bumn</td><td>No consent</td><td><span class="badge p2">P2</span></td><td>SA team</td></tr>
+    <tr><td>4</td><td>english-academy.id/corporate</td><td>No consent + 3rd party</td><td><span class="badge p2">P2</span></td><td>EA team</td></tr>
+    <tr><td>6</td><td>ruangkerja.id/referral</td><td>No PDP-specific consent</td><td><span class="badge p2">P2</span></td><td>RK team</td></tr>
+  </tbody>
+</table>
+
+<!-- ========== POLA MASALAH ========== -->
+<h2 class="section">Pola Masalah yang Berulang</h2>
+<div class="pattern-grid">
+  <div class="pattern-card">
+    <span class="num">1</span><h4>Pre-checked / bundled consent</h4>
+    <p>App Skill Academy. UU PDP butuh opt-in eksplisit & terpisah dari T&C.</p>
+  </div>
+  <div class="pattern-card">
+    <span class="num">2</span><h4>Disclaimer text tanpa checkbox</h4>
+    <p>form.ruangguru.com. Tidak memenuhi syarat "eksplisit".</p>
+  </div>
+  <div class="pattern-card">
+    <span class="num">3</span><h4>Form anak tanpa parental consent</h4>
+    <p>BA, EA parent, multi-year, bayar EA. Risiko ganda PP Tunas.</p>
+  </div>
+  <div class="pattern-card">
+    <span class="num">4</span><h4>Form referral tanpa proteksi 3rd party</h4>
+    <p>EA Corporate, RK Referral. Mengumpulkan data pihak ketiga.</p>
+  </div>
+  <div class="pattern-card">
+    <span class="num">5</span><h4>Auth entry tanpa privacy notice</h4>
+    <p>account.ruangguru.com, app RG, app SA. Masuk gerbang utama.</p>
+  </div>
+</div>
+
+<h2 class="section">Rekomendasi Sistemik</h2>
+<div class="legal-box">
+  <ul>
+    <li><strong>Shared consent component</strong> untuk semua produk (RG, SA, EA, BA, RK) agar konsisten dan tidak ada gap di kemudian hari.</li>
+    <li><strong>Audit menyeluruh semua form</strong> — kalau Komdigi sudah tahu 12, kemungkinan masih ada yang belum di-flag.</li>
+    <li>Integrasikan check ini ke <strong>definition of done</strong> untuk setiap form baru.</li>
+    <li>Untuk surface anak: koordinasikan dengan <strong>Parent–Child migration</strong> agar wording forward-compatible.</li>
+  </ul>
+</div>
+
+<footer>
+  Disusun untuk diskusi internal · Sumber: Surat Komdigi B-539/DJPRD.2/AI.05.01/05/2026 (4 Mei 2026)
+</footer>
+
+</div>
+</body>
+</html>
