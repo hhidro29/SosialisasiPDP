@@ -1727,6 +1727,12 @@
 
         .compact-header .layout-right {
             padding: 10px;
+            height: 410px;
+        }
+
+        .compact-header .right-cell-image {
+            height: 362px;
+            min-height: 362px;
         }
 
         /* ===== Summary Slide ===== */
@@ -1935,9 +1941,11 @@
             border: 1px solid var(--color-border);
             box-shadow: var(--shadow-sm);
             min-height: 0;
+            height: 430px;
             overflow: hidden;
             display: grid;
             gap: 10px;
+            align-items: stretch;
         }
 
         .layout-right.cols-1 { grid-template-columns: 1fr; }
@@ -1949,12 +1957,13 @@
             flex-direction: column;
             align-items: center;
             gap: 6px;
+            height: 100%;
             min-height: 0;
             overflow: hidden;
         }
 
         .right-cell-image {
-            flex: 1;
+            flex: none;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -1963,7 +1972,8 @@
             padding: 4px;
             border: 1px solid var(--color-border);
             overflow: hidden;
-            min-height: 0;
+            height: 380px;
+            min-height: 380px;
             width: 100%;
         }
 
@@ -1975,6 +1985,25 @@
             object-fit: contain;
             border-radius: 4px;
             display: block;
+        }
+
+        .asset-slide .layout-split {
+            grid-template-columns: minmax(0, 2.6fr) minmax(0, 7.4fr);
+        }
+
+        .asset-slide .layout-right {
+            height: 452px;
+        }
+
+        .asset-slide .right-cell-image {
+            height: 404px;
+            min-height: 404px;
+        }
+
+        .asset-slide .page-asset-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
         }
 
         .right-cell-label {
@@ -2443,154 +2472,20 @@
             </div>
         </div>
 
-        <!-- ============ SLIDE 4: REGISTRASI ORANG TUA ============ -->
-        <div class="slide">
+        <!-- ============ SLIDE 4: REGISTER ORANG TUA DAN ANAK ============ -->
+        <div class="slide asset-slide">
             <div class="slide-header">
                 <div class="brand">
                     <span class="brand-dot"></span>
                     Ruangguru × Sosialisasi Agent
                 </div>
-                <div class="slide-tag">Sesi 2 · Registrasi</div>
+                <div class="slide-tag">Flow 1 · Login & Registrasi</div>
             </div>
 
             <div class="animate-in">
-                <div class="slide-eyebrow">Alur Baru</div>
-                <h1 class="slide-title">Registrasi <span class="accent">Orang Tua</span></h1>
-                <p class="slide-subtitle">Akun baru selalu dibuat sebagai <strong>orang tua</strong>. Pendaftaran via Google, Facebook, atau No. HP/Email + Password — lalu lengkapi informasi orang tua.</p>
-            </div>
-
-            <div class="screen-tour animate-in">
-                <div class="screen-tour-frame tall">
-                    <img src="Tech%20UUPDP/images/image6.png" alt="Account Register — landing, Google OAuth, Lengkapi Informasi Orang Tua">
-                </div>
-
-                <div class="screen-captions cols-3">
-                    <div class="screen-caption">
-                        <div class="screen-caption-num">1</div>
-                        <div class="screen-caption-content">
-                            <div class="screen-caption-title">Pilih Metode Daftar</div>
-                            <div class="screen-caption-desc">Customer bisa pilih <strong>Lanjutkan dengan Google</strong>, Facebook, atau isi No. HP / Email manual.</div>
-                        </div>
-                    </div>
-                    <div class="screen-caption">
-                        <div class="screen-caption-num">2</div>
-                        <div class="screen-caption-content">
-                            <div class="screen-caption-title">Verifikasi Akun Google</div>
-                            <div class="screen-caption-desc">Jika via Google → pilih akun Google yang dipakai. Email otomatis terisi, lanjut ke step berikut.</div>
-                        </div>
-                    </div>
-                    <div class="screen-caption accent">
-                        <div class="screen-caption-num">3</div>
-                        <div class="screen-caption-content">
-                            <div class="screen-caption-title">Lengkapi Informasi Orang Tua</div>
-                            <div class="screen-caption-desc">Isi <strong>Nama Lengkap Orang Tua</strong>, No HP Orang Tua, dan <strong>Buat Password</strong>. Password akan dipakai untuk login ke akun ortu maupun akun anak.</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="key-notes animate-in">
-                <div class="key-note">
-                    <div class="key-note-icon">ℹ️</div>
-                    <div class="key-note-content">
-                        <strong>Wording berubah:</strong> field jadi <em>"Nama Lengkap Orang Tua"</em>, <em>"No. HP Orang Tua"</em>, <em>"Email Orang Tua"</em> — eksplisit untuk ortu, bukan anak.
-                    </div>
-                </div>
-                <div class="key-note">
-                    <div class="key-note-icon">👉</div>
-                    <div class="key-note-content">
-                        <strong>Step lanjutan:</strong> setelah pendaftaran ortu, customer akan langsung diarahkan ke halaman <strong>Buat Profil Anak</strong> (wajib, tidak bisa di-skip).
-                    </div>
-                </div>
-            </div>
-
-            <div class="slide-footer">
-                <div>UU PDP Sosialisasi · 21 Mei 2026</div>
-                <div class="footer-pill">📌 Berlaku Sejak 6 Juni 2026</div>
-            </div>
-        </div>
-
-        <!-- ============ SLIDE 5: TAMBAH AKUN ANAK ============ -->
-        <div class="slide">
-            <div class="slide-header">
-                <div class="brand">
-                    <span class="brand-dot"></span>
-                    Ruangguru × Sosialisasi Agent
-                </div>
-                <div class="slide-tag">Sesi 2 · Akun Anak</div>
-            </div>
-
-            <div class="animate-in">
-                <div class="slide-eyebrow">Step Lanjutan Setelah Daftar</div>
-                <h1 class="slide-title">Tambah <span class="accent">Akun Anak</span></h1>
-                <p class="slide-subtitle">Setelah pendaftaran orang tua selesai, customer <strong>wajib</strong> menambahkan akun anak. Bisa juga menambah anak baru kapan saja dari halaman profil ortu.</p>
-            </div>
-
-            <div class="screen-tour animate-in">
-                <div class="screen-tour-frame tall">
-                    <img src="Tech%20UUPDP/images/image5.png" alt="Tambah Akun Anak — pilih profil, info akun, akses login">
-                </div>
-
-                <div class="screen-captions cols-3">
-                    <div class="screen-caption">
-                        <div class="screen-caption-num">1</div>
-                        <div class="screen-caption-content">
-                            <div class="screen-caption-title">Tambah Profil Anak</div>
-                            <div class="screen-caption-desc">Dari halaman <strong>Pilih Akun Anak</strong>, klik tombol <em>"Tambah Akun"</em> untuk mulai buat profil anak baru.</div>
-                        </div>
-                    </div>
-                    <div class="screen-caption">
-                        <div class="screen-caption-num">2</div>
-                        <div class="screen-caption-content">
-                            <div class="screen-caption-title">Lengkapi Info Akun Anak</div>
-                            <div class="screen-caption-desc">Isi <strong>Nama Lengkap Anak, Kelas</strong>. No HP & Email anak <em>opsional</em> — bisa pakai data ortu (toggle "Email dan No HP sama dengan orang tua").</div>
-                        </div>
-                    </div>
-                    <div class="screen-caption accent">
-                        <div class="screen-caption-num">3</div>
-                        <div class="screen-caption-content">
-                            <div class="screen-caption-title">Buat Akses Login Anak</div>
-                            <div class="screen-caption-desc">Set <strong>Username & PIN 6 digit</strong> untuk login mandiri anak. No HP & Email <strong>tidak bisa</strong> dipakai untuk login anak.</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="key-notes animate-in">
-                <div class="key-note">
-                    <div class="key-note-icon">➕</div>
-                    <div class="key-note-content">
-                        <strong>Tidak dibatasi:</strong> orang tua bisa menambahkan <em>multiple anak</em> dalam satu akun ortu. Setiap anak punya profil & paket terpisah.
-                    </div>
-                </div>
-                <div class="key-note">
-                    <div class="key-note-icon">📩</div>
-                    <div class="key-note-content">
-                        Setelah pembelian, <strong>Username & PIN dikirim ke WhatsApp & email orang tua</strong> — supaya bisa diteruskan ke anak untuk login mandiri.
-                    </div>
-                </div>
-            </div>
-
-            <div class="slide-footer">
-                <div>UU PDP Sosialisasi · 21 Mei 2026</div>
-                <div class="footer-pill">📌 Berlaku Sejak 6 Juni 2026</div>
-            </div>
-        </div>
-
-        <!-- ============ SLIDE 6: LOGIN SYSTEM ============ -->
-        <div class="slide">
-            <div class="slide-header">
-                <div class="brand">
-                    <span class="brand-dot"></span>
-                    Ruangguru × Sosialisasi Agent
-                </div>
-                <div class="slide-tag">Sesi 2 · Login</div>
-            </div>
-
-            <div class="animate-in">
-                <div class="slide-eyebrow">2 Cara Login</div>
-                <h1 class="slide-title">Login: <span class="accent">Orang Tua</span> & <span class="accent">Anak</span></h1>
-                <p class="slide-subtitle">Orang tua punya akun sendiri. Anak bisa login mandiri pakai Username & PIN — tanpa harus pinjam akun orang tua.</p>
+                <div class="slide-eyebrow">Customer Baru</div>
+                <h1 class="slide-title">Register <span class="accent">Orang Tua</span> dan Anak Pertama</h1>
+                <p class="slide-subtitle">Customer baru membuat akun orang tua, lalu langsung membuat profil anak pertama sebagai penerima paket.</p>
             </div>
 
             <div class="layout-split animate-in">
@@ -2598,364 +2493,167 @@
                     <div class="info-block tag-a">
                         <div class="info-block-header">
                             <span class="info-block-tag">1</span>
-                            <div class="info-block-title">Login System</div>
+                            <div class="info-block-title">Akun dibuat atas nama orang tua</div>
                         </div>
-                        <div class="info-block-desc">Input <strong>No HP / Email / Username</strong> → sistem detect role. Ortu → Password (atau Google/FB). Anak → <strong>Username + PIN 6 digit</strong>.</div>
+                        <div class="info-block-desc">Data registrasi yang dipakai adalah data orang tua: nama, nomor HP, email, dan password.</div>
                     </div>
                     <div class="info-block tag-c">
                         <div class="info-block-header">
                             <span class="info-block-tag">2</span>
-                            <div class="info-block-title">Setelah Ortu Login Sukses</div>
+                            <div class="info-block-title">No HP orang tua unique</div>
                         </div>
-                        <div class="info-block-desc">Orang tua diarahkan ke halaman <strong>"Pilih Profil Anak Anda"</strong>. Pilih profil anak yang ada untuk masuk sebagai anak, atau klik <strong>"+ Tambah Profil"</strong> untuk daftarkan anak baru.</div>
+                        <div class="info-block-desc"><strong>1 nomor HP orang tua</strong> hanya untuk 1 akun keluarga. Jangan pakai nomor agent, anak, atau pihak lain.</div>
+                    </div>
+                    <div class="info-block tag-a">
+                        <div class="info-block-header">
+                            <span class="info-block-tag">3</span>
+                            <div class="info-block-title">Anak pertama jadi profil</div>
+                        </div>
+                        <div class="info-block-desc">Anak pertama dibuat sebagai profil penerima paket di bawah akun orang tua.</div>
                     </div>
                 </div>
-                <div class="layout-right cols-2">
+                <div class="layout-right cols-1">
                     <div class="right-cell">
-                        <div class="right-cell-image">
-                            <img src="Tech%20UUPDP/images/image17.png" alt="Login System — Halaman awal, Login Ortu, Login Anak">
+                        <div class="right-cell-image page-asset-frame">
+                            <img src="page-assets/Register%20orang%20tua%20dan%20anak.png" alt="Register orang tua dan anak">
                         </div>
-                        <div class="right-cell-label"><span class="cell-tag">1</span> Login</div>
-                    </div>
-                    <div class="right-cell tag-c">
-                        <div class="right-cell-image">
-                            <img src="Tech%20UUPDP/images/image2.png" alt="Pilih Profil Anak Anda — setelah login ortu">
-                        </div>
-                        <div class="right-cell-label"><span class="cell-tag">2</span> Pilih Profil Anak</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="edge-cases animate-in">
-                <div class="edge-cases-title">⚠️ Edge Case Yang Perlu Diketahui Agent</div>
-                <div class="edge-cases-list">
-                    <div class="edge-case">
-                        <span class="edge-case-tag info">User Lama</span>
-                        <div>Tetap bisa login pakai <strong>kredensial lama</strong>. Sistem perlakukan sebagai "anak tanpa orang tua" sampai datanya dilengkapi.</div>
-                    </div>
-                    <div class="edge-case">
-                        <span class="edge-case-tag">No HP Terdaftar</span>
-                        <div>Customer didorong untuk <strong>login</strong> (bukan registrasi ulang). Arahkan ke "Lupa Password" kalau perlu.</div>
-                    </div>
-                    <div class="edge-case">
-                        <span class="edge-case-tag">Lupa PIN</span>
-                        <div>Reset via <strong>email atau WhatsApp anak</strong>, atau anak minta orang tua lihat PIN di halaman profil.</div>
+                        <div class="right-cell-label"><span class="cell-tag">Asset</span> Register orang tua dan anak</div>
                     </div>
                 </div>
             </div>
 
             <div class="slide-footer">
                 <div>UU PDP Sosialisasi · 21 Mei 2026</div>
-                <div class="footer-pill">📌 Berlaku Sejak 6 Juni 2026</div>
+                <div class="footer-pill">📌 Login & Registrasi</div>
             </div>
         </div>
 
-        <!-- ============ SLIDE 7: FORGET PIN ============ -->
-        <div class="slide">
+        <!-- ============ SLIDE 5: LOGIN ORANG TUA DAN REGISTER ANAK LAIN ============ -->
+        <div class="slide asset-slide">
             <div class="slide-header">
                 <div class="brand">
                     <span class="brand-dot"></span>
                     Ruangguru × Sosialisasi Agent
                 </div>
-                <div class="slide-tag">Sesi 2 · Lupa PIN</div>
+                <div class="slide-tag">Flow 1 · Login & Registrasi</div>
             </div>
 
             <div class="animate-in">
-                <div class="slide-eyebrow">Edge Case · Reset PIN</div>
-                <h1 class="slide-title">Anak <span class="accent">Lupa PIN</span>? Bisa Reset Sendiri</h1>
-                <p class="slide-subtitle">Customer service-friendly: anak bisa <strong>reset PIN via WhatsApp atau Email</strong> tanpa perlu kontak agent. Bisa dikirim ke kontak orang tua maupun anak.</p>
+                <div class="slide-eyebrow">Orang Tua Existing</div>
+                <h1 class="slide-title">Login Ortu dan <span class="accent">Register Anak Lain</span></h1>
+                <p class="slide-subtitle">Orang tua login ke akun keluarga, lalu bisa menambahkan anak lain dari akun yang sama.</p>
             </div>
 
-            <div class="screen-tour animate-in">
-                <div class="screen-tour-frame tall">
-                    <img src="Tech%20UUPDP/images/image13.png" alt="Forget PIN — 4 langkah reset">
-                </div>
-
-                <div class="screen-captions cols-3">
-                    <div class="screen-caption">
-                        <div class="screen-caption-num">1</div>
-                        <div class="screen-caption-content">
-                            <div class="screen-caption-title">Klik "Lupa PIN?"</div>
-                            <div class="screen-caption-desc">Pada halaman login anak (Username + PIN), klik link <strong>"Lupa PIN?"</strong> di bawah tombol Masuk.</div>
+            <div class="layout-split animate-in">
+                <div class="layout-left">
+                    <div class="info-block tag-a">
+                        <div class="info-block-header">
+                            <span class="info-block-tag">Login</span>
+                            <div class="info-block-title">Masuk sebagai orang tua</div>
                         </div>
+                        <div class="info-block-desc">Gunakan nomor HP/email orang tua dan password, atau metode login yang tersedia.</div>
                     </div>
-                    <div class="screen-caption">
-                        <div class="screen-caption-num">2</div>
-                        <div class="screen-caption-content">
-                            <div class="screen-caption-title">Pilih Metode & Kontak</div>
-                            <div class="screen-caption-desc">Pilih reset via <strong>WhatsApp</strong> atau <strong>Email</strong>, lalu pilih kontak: <em>Orang Tua</em> atau <em>Anak</em> (yang terdaftar di profil).</div>
+                    <div class="info-block tag-c">
+                        <div class="info-block-header">
+                            <span class="info-block-tag">Tambah</span>
+                            <div class="info-block-title">Tambah anak dari akun yang sama</div>
                         </div>
+                        <div class="info-block-desc">Anak kedua dan seterusnya ditambahkan sebagai profil baru, bukan akun orang tua baru.</div>
                     </div>
-                    <div class="screen-caption accent">
-                        <div class="screen-caption-num">3</div>
-                        <div class="screen-caption-content">
-                            <div class="screen-caption-title">Link Reset Terkirim</div>
-                            <div class="screen-caption-desc">Sistem kirim instruksi reset ke kontak terpilih. Anak/Ortu buka link → set PIN baru → kembali ke login.</div>
+                    <div class="info-block tag-a">
+                        <div class="info-block-header">
+                            <span class="info-block-tag">Agent</span>
+                            <div class="info-block-title">Jangan buat akun ortu baru</div>
                         </div>
+                        <div class="info-block-desc">Jika orang tua sudah punya akun, gunakan akun keluarga yang existing.</div>
                     </div>
                 </div>
-            </div>
-
-            <div class="key-notes animate-in">
-                <div class="key-note">
-                    <div class="key-note-icon">📲</div>
-                    <div class="key-note-content">
-                        <strong>Kontak yang tersedia</strong> tergantung data di profil — kalau ortu/anak isi No HP & Email saat buat profil, semua opsi muncul.
-                    </div>
-                </div>
-                <div class="key-note">
-                    <div class="key-note-icon">👀</div>
-                    <div class="key-note-content">
-                        <strong>Alternatif:</strong> anak juga bisa minta orang tua untuk <em>show PIN</em> langsung di halaman profil anak (di akun ortu) — tanpa perlu reset.
+                <div class="layout-right cols-1">
+                    <div class="right-cell">
+                        <div class="right-cell-image page-asset-frame">
+                            <img src="page-assets/Login%20Orang%20tua%20dan%20register%20anak%20lain.png" alt="Login orang tua dan register anak lain">
+                        </div>
+                        <div class="right-cell-label"><span class="cell-tag">Asset</span> Login ortu dan register anak lain</div>
                     </div>
                 </div>
             </div>
 
             <div class="slide-footer">
                 <div>UU PDP Sosialisasi · 21 Mei 2026</div>
-                <div class="footer-pill">📌 Berlaku Sejak 6 Juni 2026</div>
+                <div class="footer-pill">📌 Login & Registrasi</div>
             </div>
         </div>
 
-        <!-- ============ SLIDE 8: PROFIL ANAK & MANAGE AKUN ============ -->
-        <div class="slide">
+        <!-- ============ SLIDE 6: LOGIN ANAK ============ -->
+        <div class="slide asset-slide">
             <div class="slide-header">
                 <div class="brand">
                     <span class="brand-dot"></span>
                     Ruangguru × Sosialisasi Agent
                 </div>
-                <div class="slide-tag">Sesi 2 · Profil</div>
+                <div class="slide-tag">Flow 1 · Login & Registrasi</div>
             </div>
 
             <div class="animate-in">
-                <div class="slide-eyebrow">Halaman Akun & Profil</div>
-                <h1 class="slide-title">Manage <span class="accent">Profil Anak</span> dari Akun Orang Tua</h1>
-                <p class="slide-subtitle">Orang tua bisa lihat, tambah, dan edit semua profil anak dari satu akun. Profil anak terpisah dari akun login orang tua.</p>
+                <div class="slide-eyebrow">Akses Belajar Anak</div>
+                <h1 class="slide-title">Login <span class="accent">Anak</span></h1>
+                <p class="slide-subtitle">Anak login ke profil belajar dengan username + PIN, bukan memakai nomor HP orang tua.</p>
             </div>
 
-            <div class="screen-tour animate-in">
-                <div class="screen-tour-frame tall">
-                    <img src="Tech%20UUPDP/images/image20.png" alt="Edit Akun Anak — flow dari profil ortu">
-                </div>
-
-                <div class="screen-captions cols-3">
-                    <div class="screen-caption">
-                        <div class="screen-caption-num">1</div>
-                        <div class="screen-caption-content">
-                            <div class="screen-caption-title">Halaman Akun Orang Tua</div>
-                            <div class="screen-caption-desc">Daftar <strong>profil anak</strong> tampil di atas. Klik <em>"Lihat Semua (N)"</em> atau "Kelola Akun Anak" untuk manage.</div>
+            <div class="layout-split animate-in">
+                <div class="layout-left">
+                    <div class="info-block tag-c">
+                        <div class="info-block-header">
+                            <span class="info-block-tag">Anak</span>
+                            <div class="info-block-title">Username + PIN</div>
                         </div>
+                        <div class="info-block-desc">Akses belajar anak memakai username dan PIN yang dibuat di profil anak.</div>
                     </div>
-                    <div class="screen-caption">
-                        <div class="screen-caption-num">2</div>
-                        <div class="screen-caption-content">
-                            <div class="screen-caption-title">Pilih Anak yang Mau Diedit</div>
-                            <div class="screen-caption-desc">Tampil semua anak yang dimiliki orang tua. Pilih salah satu untuk masuk ke detail.</div>
+                    <div class="info-block tag-a">
+                        <div class="info-block-header">
+                            <span class="info-block-tag">Bukan</span>
+                            <div class="info-block-title">Bukan No HP orang tua</div>
                         </div>
+                        <div class="info-block-desc">Nomor HP orang tua adalah identitas akun keluarga, bukan kredensial login mandiri anak.</div>
                     </div>
-                    <div class="screen-caption accent">
-                        <div class="screen-caption-num">3</div>
-                        <div class="screen-caption-content">
-                            <div class="screen-caption-title">Detail Profil Anak</div>
-                            <div class="screen-caption-desc">Edit <strong>Data Diri, Sekolah, Akses Login (Username & PIN)</strong>, dan lihat Riwayat Paket.</div>
+                    <div class="info-block tag-a">
+                        <div class="info-block-header">
+                            <span class="info-block-tag">Agent</span>
+                            <div class="info-block-title">Arahkan ke jenis login tepat</div>
                         </div>
+                        <div class="info-block-desc">Jika anak ingin belajar sendiri, arahkan ke login anak.</div>
                     </div>
                 </div>
-            </div>
-
-            <div class="age-rule animate-in">
-                <div class="age-rule-title">🎯 Default Akses Login Mandiri Berdasarkan Jenjang</div>
-                <div class="age-rule-grid">
-                    <div class="age-rule-cell">
-                        <span class="toggle-pill off">OFF</span>
-                        <div><strong>SD Kelas 6 dan ke bawah</strong> — anak login lewat akun orang tua. Orang tua bisa aktifkan manual kalau mau.</div>
-                    </div>
-                    <div class="age-rule-cell">
-                        <span class="toggle-pill">ON</span>
-                        <div><strong>SMP Kelas 1 ke atas</strong> — login mandiri pakai Username & PIN aktif by default.</div>
+                <div class="layout-right cols-1">
+                    <div class="right-cell">
+                        <div class="right-cell-image page-asset-frame">
+                            <img src="page-assets/Login%20anak.png" alt="Login anak">
+                        </div>
+                        <div class="right-cell-label"><span class="cell-tag">Asset</span> Login anak</div>
                     </div>
                 </div>
             </div>
 
             <div class="slide-footer">
                 <div>UU PDP Sosialisasi · 21 Mei 2026</div>
-                <div class="footer-pill">📌 Berlaku Sejak 6 Juni 2026</div>
+                <div class="footer-pill">📌 Login & Registrasi</div>
             </div>
         </div>
 
-        <!-- ============ SLIDE 9: AKUN WIDGET DI SEMUA WEB RG ============ -->
-        <div class="slide">
+        <!-- ============ SLIDE 7: ANAK LUPA PIN ============ -->
+        <div class="slide asset-slide">
             <div class="slide-header">
                 <div class="brand">
                     <span class="brand-dot"></span>
                     Ruangguru × Sosialisasi Agent
                 </div>
-                <div class="slide-tag">Sesi 2 · Web</div>
+                <div class="slide-tag">Flow 1 · Login & Registrasi</div>
             </div>
 
             <div class="animate-in">
-                <div class="slide-eyebrow">Pengalaman di Web</div>
-                <h1 class="slide-title">Akun Widget — <span class="accent">Konsisten</span> di Semua Web Ruangguru</h1>
-                <p class="slide-subtitle">Widget akun yang sama tampil di <strong>seluruh property Ruangguru</strong> (app, bayar, LMS, Schoters, dll). Orang tua bisa switch profil anak & manage akun langsung dari halaman manapun.</p>
-            </div>
-
-            <div class="screen-tour animate-in">
-                <div class="screen-tour-frame">
-                    <img src="Tech%20UUPDP/images/image18.png" alt="Akun Widget — contoh di bayar.ruangguru.com">
-                </div>
-
-                <div class="site-chip-row">
-                    <span class="site-chip-label">Tersedia di:</span>
-                    <span class="site-chip">app.ruangguru.com</span>
-                    <span class="site-chip">bayar.ruangguru.com</span>
-                    <span class="site-chip">account.ruangguru.com</span>
-                    <span class="site-chip">LMS (kelas, uji)</span>
-                    <span class="site-chip">Schoters</span>
-                    <span class="site-chip">Roboguru</span>
-                    <span class="site-chip">dll.</span>
-                </div>
-
-                <div class="screen-captions cols-3">
-                    <div class="screen-caption">
-                        <div class="screen-caption-num">1</div>
-                        <div class="screen-caption-content">
-                            <div class="screen-caption-title">Avatar di Pojok Kanan Atas</div>
-                            <div class="screen-caption-desc">Klik nama / foto profil untuk buka <strong>widget akun</strong>. Menampilkan profil aktif (Ortu atau Anak) + tag perannya.</div>
-                        </div>
-                    </div>
-                    <div class="screen-caption accent">
-                        <div class="screen-caption-num">2</div>
-                        <div class="screen-caption-content">
-                            <div class="screen-caption-title">Ganti Akun Langsung</div>
-                            <div class="screen-caption-desc"><strong>Switch antar profil anak atau ke Akun Orang Tua</strong> dari satu menu — tidak perlu logout/login ulang.</div>
-                        </div>
-                    </div>
-                    <div class="screen-caption">
-                        <div class="screen-caption-num">3</div>
-                        <div class="screen-caption-content">
-                            <div class="screen-caption-title">Shortcut ke Manage Akun</div>
-                            <div class="screen-caption-desc">Akses cepat ke <em>Kelola Akun Anak</em>, <em>Riwayat & Status Pembelian</em>, dan menu legal tanpa keluar dari halaman aktif.</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="key-notes animate-in">
-                <div class="key-note">
-                    <div class="key-note-icon">💡</div>
-                    <div class="key-note-content">
-                        <strong>Agent tip:</strong> Saat bantu customer di cabang, arahkan ke widget ini untuk verifikasi profil anak yang aktif sebelum proses transaksi — berlaku di web apapun.
-                    </div>
-                </div>
-                <div class="key-note">
-                    <div class="key-note-icon">🔁</div>
-                    <div class="key-note-content">
-                        Pengalaman <strong>konsisten cross-product</strong> — customer tidak perlu belajar UI berbeda untuk setiap web RG.
-                    </div>
-                </div>
-            </div>
-
-            <div class="slide-footer">
-                <div>UU PDP Sosialisasi · 21 Mei 2026</div>
-                <div class="footer-pill">📌 Berlaku Sejak 6 Juni 2026</div>
-            </div>
-        </div>
-
-        <!-- ============ SLIDE 10: INTRO FLOW PEMBAYARAN AIC ============ -->
-        <div class="slide">
-            <div class="slide-header">
-                <div class="brand">
-                    <span class="brand-dot"></span>
-                    Ruangguru × Sosialisasi Agent
-                </div>
-                <div class="slide-tag">Sesi 3 · Overview</div>
-            </div>
-
-            <div class="animate-in">
-                <div class="slide-eyebrow">Sesi 3 · AIC Pembayaran</div>
-                <h1 class="slide-title">Flow Pembayaran via <span class="accent">AIC</span></h1>
-                <p class="slide-subtitle">Mulai 6 Juni 2026, <strong>seluruh pembayaran</strong> (organik, agent, renewal, split paket) wajib menggunakan AIC. Berikut alur 4 step yang harus diikuti.</p>
-            </div>
-
-            <div class="aic-intro-banner animate-in">
-                <div class="aic-intro-banner-icon">📢</div>
-                <div class="aic-intro-banner-content">
-                    <div class="aic-intro-banner-title">100% Pembayaran Wajib via AIC</div>
-                    <div class="aic-intro-banner-desc">Tidak ada lagi guest purchase atau invoice manual. Semua transaksi harus mengikuti flow 4 step di bawah ini supaya data customer, akun, dan paket selalu sinkron.</div>
-                </div>
-            </div>
-
-            <div class="path-indicator animate-in">
-                <span class="path-indicator-label">2 Metode Pembelian:</span>
-                <span class="path-pill success"><span class="path-pill-icon">✓</span> Sudah Punya Akun → Cari Akun Existing</span>
-                <span class="path-pill accent"><span class="path-pill-icon">+</span> Belum Punya Akun → Buat Akun Orang Tua Baru</span>
-            </div>
-
-            <div class="step-flow animate-in" style="grid-template-columns: repeat(4, 1fr);">
-                <div class="step-card">
-                    <div class="step-num">1</div>
-                    <div class="step-icon">🔍</div>
-                    <div class="step-title">Cari / Buat Akun</div>
-                    <div class="step-desc">Sudah punya akun → cari pakai <strong>No HP / Serial</strong>. Belum punya → <strong>buat akun Orang Tua baru</strong> langsung di form.</div>
-                    <div class="step-arrow">→</div>
-                </div>
-                <div class="step-card">
-                    <div class="step-num">2</div>
-                    <div class="step-icon">👨‍👩</div>
-                    <div class="step-title">Orang Tua</div>
-                    <div class="step-desc">Verifikasi & lengkapi <strong>data Orang Tua</strong> (Nama, No HP, Email). Edit jika ada beda dari customer.</div>
-                    <div class="step-arrow">→</div>
-                </div>
-                <div class="step-card">
-                    <div class="step-num">3</div>
-                    <div class="step-icon">🎒</div>
-                    <div class="step-title">Anak</div>
-                    <div class="step-desc">Verifikasi & lengkapi <strong>data Anak</strong> (Nama, Kelas, Email, No HP) yang akan menerima paket.</div>
-                    <div class="step-arrow">→</div>
-                </div>
-                <div class="step-card highlight">
-                    <div class="step-num">4</div>
-                    <div class="step-icon">✅</div>
-                    <div class="step-title">Konfirmasi</div>
-                    <div class="step-desc">Sampaikan info akses ke customer, pilih kupon, cek rincian → <strong>Pilih Metode Pembayaran</strong>.</div>
-                </div>
-            </div>
-
-            <div class="key-notes animate-in">
-                <div class="key-note">
-                    <div class="key-note-icon">🔗</div>
-                    <div class="key-note-content">
-                        <strong>Terintegrasi CRM</strong> — auto cari akun & lead. Lead otomatis ter-assign ke agent setelah transaksi sukses (tidak perlu upload CSV manual).
-                    </div>
-                </div>
-                <div class="key-note">
-                    <div class="key-note-icon">🎟️</div>
-                    <div class="key-note-content">
-                        <strong>Semua kupon</strong> (Sispres, Renewal, dll) sekarang bisa dipakai di flow AIC. Tidak ada pengecualian lagi.
-                    </div>
-                </div>
-            </div>
-
-            <div class="slide-footer">
-                <div>UU PDP Sosialisasi · 21 Mei 2026</div>
-                <div class="footer-pill">📌 Berlaku Sejak 6 Juni 2026</div>
-            </div>
-        </div>
-
-        <!-- ============ SLIDE 11: MULAI PEMBELIAN — DRAFT INVOICE & PILIH METODE ============ -->
-        <div class="slide">
-            <div class="slide-header">
-                <div class="brand">
-                    <span class="brand-dot"></span>
-                    Ruangguru × Sosialisasi Agent
-                </div>
-                <div class="slide-tag">Sesi 3 · AIC Bayar</div>
-            </div>
-
-            <div class="animate-in">
-                <div class="slide-eyebrow">Sesi 3 · AIC Pembayaran</div>
-                <h1 class="slide-title">Mulai Pembelian: <span class="accent">Pilih Akun Tujuan</span></h1>
-                <p class="slide-subtitle">Dari draft invoice, agent <strong>wajib memilih akun tujuan</strong> dulu — sudah punya akun atau belum punya akun.</p>
+                <div class="slide-eyebrow">Bantuan Login Anak</div>
+                <h1 class="slide-title">Anak <span class="accent">Lupa PIN</span></h1>
+                <p class="slide-subtitle">Jika anak lupa PIN, agent mengarahkan customer ke alur reset via WhatsApp atau email yang terdaftar.</p>
             </div>
 
             <div class="layout-split animate-in">
@@ -2963,338 +2661,276 @@
                     <div class="info-block tag-a">
                         <div class="info-block-header">
                             <span class="info-block-tag">1</span>
-                            <div class="info-block-title">Draft Invoice</div>
+                            <div class="info-block-title">Mulai dari halaman login anak</div>
                         </div>
-                        <div class="info-block-desc">Detail paket sudah terisi. Section <strong>"Tujuan Pembelian Paket"</strong> harus diisi sebelum CTA aktif. Klik <em>"Pilih Akun Tujuan"</em>.</div>
+                        <div class="info-block-desc">Customer memilih opsi lupa PIN dari login anak.</div>
                     </div>
                     <div class="info-block tag-c">
                         <div class="info-block-header">
                             <span class="info-block-tag">2</span>
-                            <div class="info-block-title">Pilih Metode Pembelian</div>
+                            <div class="info-block-title">Pakai kontak terdaftar</div>
                         </div>
-                        <div class="info-block-desc"><strong>"Sudah punya akun"</strong> — pernah berlangganan / data ada di CRM. <strong>"Belum punya akun"</strong> — customer baru, data belum ada di RG.</div>
+                        <div class="info-block-desc">Reset dikirim melalui WhatsApp atau email yang ada di profil.</div>
+                    </div>
+                    <div class="info-block tag-a">
+                        <div class="info-block-header">
+                            <span class="info-block-tag">3</span>
+                            <div class="info-block-title">Agent tidak buat PIN manual</div>
+                        </div>
+                        <div class="info-block-desc">Agent cukup mengarahkan customer mengikuti flow reset.</div>
                     </div>
                 </div>
-                <div class="layout-right cols-2">
+                <div class="layout-right cols-1">
                     <div class="right-cell">
-                        <div class="right-cell-image">
-                            <img src="bayar/bayar-1.png" alt="Draft Invoice — Pilih Akun Tujuan">
+                        <div class="right-cell-image page-asset-frame">
+                            <img src="page-assets/Anak%20Lupa%20Pin.png" alt="Anak lupa PIN">
                         </div>
-                        <div class="right-cell-label"><span class="cell-tag">1</span> Draft Invoice</div>
+                        <div class="right-cell-label"><span class="cell-tag">Asset</span> Anak lupa PIN</div>
                     </div>
-                    <div class="right-cell tag-c">
-                        <div class="right-cell-image">
-                            <img src="bayar/bayar-2.png" alt="Pilih Metode Pembelian">
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <div>UU PDP Sosialisasi · 21 Mei 2026</div>
+                <div class="footer-pill">📌 Login & Registrasi</div>
+            </div>
+        </div>
+
+        <!-- ============ SLIDE 8: PROFIL ORANG TUA ============ -->
+        <div class="slide asset-slide">
+            <div class="slide-header">
+                <div class="brand">
+                    <span class="brand-dot"></span>
+                    Ruangguru × Sosialisasi Agent
+                </div>
+                <div class="slide-tag">Flow 2 · Profil</div>
+            </div>
+
+            <div class="animate-in">
+                <div class="slide-eyebrow">Akun Keluarga</div>
+                <h1 class="slide-title">Profil Orang Tua dan <span class="accent">Edit Profil Ortu</span></h1>
+                <p class="slide-subtitle">Data akun keluarga dikelola dari profil orang tua. Nomor HP orang tua tetap menjadi identitas utama.</p>
+            </div>
+
+            <div class="layout-split animate-in">
+                <div class="layout-left">
+                    <div class="info-block tag-a">
+                        <div class="info-block-header">
+                            <span class="info-block-tag">Profil</span>
+                            <div class="info-block-title">Data akun keluarga</div>
                         </div>
-                        <div class="right-cell-label"><span class="cell-tag">2</span> Pilih Metode</div>
+                        <div class="info-block-desc">Nama, nomor HP, email, dan pengaturan akun berada di profil orang tua.</div>
+                    </div>
+                    <div class="info-block tag-c">
+                        <div class="info-block-header">
+                            <span class="info-block-tag">Edit</span>
+                            <div class="info-block-title">Update data orang tua</div>
+                        </div>
+                        <div class="info-block-desc">Jika data keluarga berubah, arahkan customer untuk memperbarui profil orang tua.</div>
+                    </div>
+                    <div class="info-block tag-a">
+                        <div class="info-block-header">
+                            <span class="info-block-tag">Unique</span>
+                            <div class="info-block-title">No HP tidak boleh tertukar</div>
+                        </div>
+                        <div class="info-block-desc">Pastikan nomor yang dipakai adalah nomor orang tua customer.</div>
+                    </div>
+                </div>
+                <div class="layout-right cols-1">
+                    <div class="right-cell">
+                        <div class="right-cell-image page-asset-frame">
+                            <img src="page-assets/Profil%20Orang%20tua%20dan%20Edit%20Profil%20Orang%20Tua.png" alt="Profil orang tua dan edit profil orang tua">
+                        </div>
+                        <div class="right-cell-label"><span class="cell-tag">Asset</span> Profil orang tua</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <div>UU PDP Sosialisasi · 21 Mei 2026</div>
+                <div class="footer-pill">📌 Profil</div>
+            </div>
+        </div>
+
+        <!-- ============ SLIDE 9: PROFIL ANAK ============ -->
+        <div class="slide asset-slide">
+            <div class="slide-header">
+                <div class="brand">
+                    <span class="brand-dot"></span>
+                    Ruangguru × Sosialisasi Agent
+                </div>
+                <div class="slide-tag">Flow 2 · Profil</div>
+            </div>
+
+            <div class="animate-in">
+                <div class="slide-eyebrow">Profil Penerima Paket</div>
+                <h1 class="slide-title">Profil Anak dan <span class="accent">Edit Profil Anak</span></h1>
+                <p class="slide-subtitle">Anak adalah profil penerima paket. Data dan akses anak dapat dikelola dari akun keluarga.</p>
+            </div>
+
+            <div class="layout-split animate-in">
+                <div class="layout-left">
+                    <div class="info-block tag-c">
+                        <div class="info-block-header">
+                            <span class="info-block-tag">Anak</span>
+                            <div class="info-block-title">Profil penerima paket</div>
+                        </div>
+                        <div class="info-block-desc">Paket belajar harus diarahkan ke profil anak yang benar.</div>
+                    </div>
+                    <div class="info-block tag-a">
+                        <div class="info-block-header">
+                            <span class="info-block-tag">Edit</span>
+                            <div class="info-block-title">Data anak bisa dikelola</div>
+                        </div>
+                        <div class="info-block-desc">Nama, kelas, kontak, dan akses login anak bisa diperbarui.</div>
+                    </div>
+                    <div class="info-block tag-a">
+                        <div class="info-block-header">
+                            <span class="info-block-tag">Ortu</span>
+                            <div class="info-block-title">Tetap di bawah akun orang tua</div>
+                        </div>
+                        <div class="info-block-desc">Orang tua mengelola profil anak dari akun keluarga yang sama.</div>
+                    </div>
+                </div>
+                <div class="layout-right cols-1">
+                    <div class="right-cell">
+                        <div class="right-cell-image page-asset-frame">
+                            <img src="page-assets/Profil%20anak%20dan%20Edit%20Profil%20anak.png" alt="Profil anak dan edit profil anak">
+                        </div>
+                        <div class="right-cell-label"><span class="cell-tag">Asset</span> Profil anak</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer">
+                <div>UU PDP Sosialisasi · 21 Mei 2026</div>
+                <div class="footer-pill">📌 Profil</div>
+            </div>
+        </div>
+
+        <!-- ============ SLIDE 10: PAYMENT BELUM ADA AKUN ============ -->
+        <div class="slide asset-slide">
+            <div class="slide-header">
+                <div class="brand">
+                    <span class="brand-dot"></span>
+                    Ruangguru × Sosialisasi Agent
+                </div>
+                <div class="slide-tag">Flow 3 · Payment</div>
+            </div>
+
+            <div class="animate-in">
+                <div class="slide-eyebrow">Customer Baru</div>
+                <h1 class="slide-title">Payment: <span class="accent">Belum Ada Akun</span></h1>
+                <p class="slide-subtitle">Untuk customer baru, agent wajib memakai AIC untuk membuat atau melengkapi akun orang tua dan profil anak sebelum lanjut bayar.</p>
+            </div>
+
+            <div class="layout-split animate-in">
+                <div class="layout-left">
+                    <div class="info-block tag-c">
+                        <div class="info-block-header">
+                            <span class="info-block-tag">AIC</span>
+                            <div class="info-block-title">Wajib lewat AIC</div>
+                        </div>
+                        <div class="info-block-desc"><strong>Setiap pembelian orang tua via agent wajib lewat AIC.</strong> Jangan bypass dengan flow manual.</div>
+                    </div>
+                    <div class="info-block tag-a">
+                        <div class="info-block-header">
+                            <span class="info-block-tag">1</span>
+                            <div class="info-block-title">Pilih belum punya akun</div>
+                        </div>
+                        <div class="info-block-desc">Gunakan jalur ini jika customer benar-benar belum punya akun Ruangguru.</div>
+                    </div>
+                    <div class="info-block tag-a">
+                        <div class="info-block-header">
+                            <span class="info-block-tag">2</span>
+                            <div class="info-block-title">Lengkapi akun tujuan</div>
+                        </div>
+                        <div class="info-block-desc">Data orang tua menjadi akun keluarga, data anak menjadi profil penerima paket.</div>
+                    </div>
+                </div>
+                <div class="layout-right cols-1">
+                    <div class="right-cell">
+                        <div class="right-cell-image page-asset-frame">
+                            <img src="page-assets/Payment%20belum%20ada%20akun.png" alt="Payment belum ada akun">
+                        </div>
+                        <div class="right-cell-label"><span class="cell-tag">Asset</span> Payment belum ada akun</div>
                     </div>
                 </div>
             </div>
 
             <div class="compact-notice warning animate-in">
                 <span class="compact-notice-icon">⚠️</span>
-                <div><strong>SOP Agent:</strong> Tanya dulu "Pernah punya akun RG?" sebelum pilih metode. <strong>Renewal wajib via "Sudah punya akun"</strong> — kalau salah, paket tidak nempel ke akun aktif.</div>
+                <div><strong>Setiap pembelian orang tua via agent wajib lewat AIC.</strong> Gunakan hanya data customer yang benar.</div>
             </div>
 
             <div class="slide-footer">
                 <div>UU PDP Sosialisasi · 21 Mei 2026</div>
-                <div class="footer-pill">📌 Berlaku Sejak 6 Juni 2026</div>
+                <div class="footer-pill">📌 Payment · Wajib AIC</div>
             </div>
         </div>
 
-        <!-- ============ SLIDE 12: CARI & PILIH AKUN (3 VARIANT) ============ -->
-        <div class="slide compact-header">
+        <!-- ============ SLIDE 11: PAYMENT SUDAH PUNYA AKUN ============ -->
+        <div class="slide asset-slide">
             <div class="slide-header">
                 <div class="brand">
                     <span class="brand-dot"></span>
                     Ruangguru × Sosialisasi Agent
                 </div>
-                <div class="slide-tag">Sesi 3 · Cari Akun</div>
+                <div class="slide-tag">Flow 3 · Payment</div>
             </div>
 
             <div class="animate-in">
-                <div class="slide-eyebrow">Step 1 dari 4 · Cari Akun</div>
-                <h1 class="slide-title">Cari & Pilih <span class="accent">Akun</span></h1>
-                <p class="slide-subtitle">Agent bisa cari pakai <strong>No. HP Anak</strong> atau <strong>No. HP Orang Tua</strong>. Hasil pencarian sudah mencakup <strong>data CBC</strong> & <strong>leads yang ter-assign ke agent</strong>.</p>
-            </div>
-
-            <div class="aic-tracker animate-in">
-                <span class="aic-tracker-step active">1. Cari Akun</span>
-                <span class="aic-tracker-arrow">→</span>
-                <span class="aic-tracker-step">2. Orang Tua</span>
-                <span class="aic-tracker-arrow">→</span>
-                <span class="aic-tracker-step">3. Anak</span>
-                <span class="aic-tracker-arrow">→</span>
-                <span class="aic-tracker-step">4. Konfirmasi</span>
-            </div>
-
-            <div class="layout-split animate-in">
-                <div class="layout-left">
-                    <div class="info-block tag-a">
-                        <div class="info-block-header">
-                            <span class="info-block-tag">1</span>
-                            <div class="info-block-title">Bisa Cari Anak atau Ortu</div>
-                        </div>
-                        <div class="info-block-desc">Masukkan <strong>No. HP Anak</strong> atau <strong>No. HP Orang Tua</strong>. Cari via No HP Ortu lebih lengkap — tampil semua anak yang terhubung + opsi tambah anak baru.</div>
-                    </div>
-                    <div class="info-block tag-c">
-                        <div class="info-block-header">
-                            <span class="info-block-tag">2</span>
-                            <div class="info-block-title">Hasil Termasuk CBC & Lead Terassign</div>
-                        </div>
-                        <div class="info-block-desc"><strong>Data CBC</strong> (school visit) dan <strong>leads yang sudah ter-assign ke agent</strong> juga muncul di hasil pencarian — tidak hanya akun aktif.</div>
-                    </div>
-                    <div class="info-block tag-a">
-                        <div class="info-block-header">
-                            <span class="info-block-tag">3</span>
-                            <div class="info-block-title">Status Lead per Akun</div>
-                        </div>
-                        <div class="info-block-desc">Badge <em>"Lead ditugaskan ke kamu"</em> = sudah jadi lead agent. <em>"Lead belum ditugaskan"</em> → <strong>auto-assign</strong> ke agent setelah AIC sukses.</div>
-                    </div>
-                </div>
-                <div class="layout-right cols-1">
-                    <div class="right-cell tag-c">
-                        <div class="right-cell-image">
-                            <img src="bayar/bayar-4-c.png" alt="Hasil pencarian — akun ortu + anak + data CBC/leads">
-                        </div>
-                        <div class="right-cell-label"><span class="cell-tag">✓</span> Hasil Cari (Akun Aktif + CBC + Lead)</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="compact-notice animate-in">
-                <span class="compact-notice-icon">🎯</span>
-                <div><strong>Best practice:</strong> cari pakai <em>No. HP Orang Tua</em> untuk hasil paling lengkap. Lead <strong>auto-assign ke agent</strong> setelah AIC sukses — tidak perlu upload CSV manual lagi.</div>
-            </div>
-
-            <div class="slide-footer">
-                <div>UU PDP Sosialisasi · 21 Mei 2026</div>
-                <div class="footer-pill">📌 Berlaku Sejak 6 Juni 2026</div>
-            </div>
-        </div>
-
-        <!-- ============ SLIDE 13: LENGKAPI DATA ORANG TUA (2 VARIANT) ============ -->
-        <div class="slide compact-header">
-            <div class="slide-header">
-                <div class="brand">
-                    <span class="brand-dot"></span>
-                    Ruangguru × Sosialisasi Agent
-                </div>
-                <div class="slide-tag">Sesi 3 · Data Ortu</div>
-            </div>
-
-            <div class="animate-in">
-                <div class="slide-eyebrow">Step 2 dari 4 · Orang Tua</div>
-                <h1 class="slide-title">Lengkapi <span class="accent">Data Orang Tua</span></h1>
-                <p class="slide-subtitle">Agent verifikasi data ortu — <strong>cocokkan dengan informasi terbaru dari customer</strong>. Bisa edit kalau ada perubahan.</p>
-            </div>
-
-            <div class="aic-tracker animate-in">
-                <span class="aic-tracker-step">1. Cari Akun</span>
-                <span class="aic-tracker-arrow">→</span>
-                <span class="aic-tracker-step active">2. Orang Tua</span>
-                <span class="aic-tracker-arrow">→</span>
-                <span class="aic-tracker-step">3. Anak</span>
-                <span class="aic-tracker-arrow">→</span>
-                <span class="aic-tracker-step">4. Konfirmasi</span>
+                <div class="slide-eyebrow">Customer Lama / Renewal</div>
+                <h1 class="slide-title">Payment: <span class="accent">Sudah Punya Akun</span></h1>
+                <p class="slide-subtitle">Untuk customer lama atau renewal, agent wajib memakai AIC dan mencari akun dari No HP orang tua agar paket masuk ke akun keluarga yang benar.</p>
             </div>
 
             <div class="layout-split animate-in">
                 <div class="layout-left">
                     <div class="info-block tag-c">
                         <div class="info-block-header">
-                            <span class="info-block-tag">✓</span>
-                            <div class="info-block-title">Cocokkan Data Orang Tua</div>
+                            <span class="info-block-tag">AIC</span>
+                            <div class="info-block-title">Wajib lewat AIC</div>
                         </div>
-                        <div class="info-block-desc">Tampil <strong>Nama, No HP, Email, Serial Number</strong> ortu. Agent wajib cocokkan dengan informasi terbaru dari customer — edit jika ada perbedaan.</div>
+                        <div class="info-block-desc"><strong>Setiap pembelian orang tua via agent wajib lewat AIC.</strong> Tidak ada flow manual di luar AIC.</div>
                     </div>
-                    <div class="info-block tag-a">
-                        <div class="info-block-header">
-                            <span class="info-block-tag">i</span>
-                            <div class="info-block-title">Lead Assignment</div>
-                        </div>
-                        <div class="info-block-desc">Banner <em>"Lead belum ditugaskan"</em> berarti belum ada agent yang pegang lead ini. <strong>Auto-assign ke agent</strong> begitu pembelian sukses.</div>
-                    </div>
-                </div>
-                <div class="layout-right cols-1">
-                    <div class="right-cell tag-c">
-                        <div class="right-cell-image">
-                            <img src="bayar/bayar-5-b.png" alt="Lengkapi Data Orang Tua — Agus Salim">
-                        </div>
-                        <div class="right-cell-label"><span class="cell-tag">✓</span> Cocokkan Data Orang Tua</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="legal-warning animate-in">
-                <div class="legal-warning-icon">🚨</div>
-                <div class="legal-warning-content">
-                    <div class="legal-warning-title">⚠️ Peringatan Hukum — Wajib Dipahami Agent</div>
-                    <div class="legal-warning-text">
-                        <strong>Agen DILARANG</strong> menggunakan data pribadi agen, data fiktif, data tidak valid, atau data milik pihak lain yang tidak benar — selain <strong>data orang tua pengguna produk</strong>. Pelanggaran dapat dikenakan <strong>sanksi pidana</strong> berdasarkan <em>Pasal 68 UU No. 27 Tahun 2022 (Pelindungan Data Pribadi)</em> dan <em>Pasal 35 UU No. 11 Tahun 2008 (ITE)</em> — dengan ancaman <strong>pidana penjara dan/atau denda</strong>.
-                    </div>
-                </div>
-            </div>
-
-            <div class="slide-footer">
-                <div>UU PDP Sosialisasi · 21 Mei 2026</div>
-                <div class="footer-pill">📌 Berlaku Sejak 6 Juni 2026</div>
-            </div>
-        </div>
-
-        <!-- ============ SLIDE 14: LENGKAPI DATA ANAK ============ -->
-        <div class="slide compact-header">
-            <div class="slide-header">
-                <div class="brand">
-                    <span class="brand-dot"></span>
-                    Ruangguru × Sosialisasi Agent
-                </div>
-                <div class="slide-tag">Sesi 3 · Data Anak</div>
-            </div>
-
-            <div class="animate-in">
-                <div class="slide-eyebrow">Step 3 dari 4 · Anak</div>
-                <h1 class="slide-title">Lengkapi <span class="accent">Data Anak</span></h1>
-                <p class="slide-subtitle">Verifikasi data anak yang akan menerima paket. Pastikan Nama, Kelas, Email, dan No HP sesuai dengan informasi terbaru.</p>
-            </div>
-
-            <div class="aic-tracker animate-in">
-                <span class="aic-tracker-step">1. Cari Akun</span>
-                <span class="aic-tracker-arrow">→</span>
-                <span class="aic-tracker-step">2. Orang Tua</span>
-                <span class="aic-tracker-arrow">→</span>
-                <span class="aic-tracker-step active">3. Anak</span>
-                <span class="aic-tracker-arrow">→</span>
-                <span class="aic-tracker-step">4. Konfirmasi</span>
-            </div>
-
-            <div class="layout-split animate-in">
-                <div class="layout-left caption-stack">
                     <div class="info-block tag-a">
                         <div class="info-block-header">
                             <span class="info-block-tag">1</span>
-                            <div class="info-block-title">Cocokkan Data Anak</div>
+                            <div class="info-block-title">Cari No HP orang tua</div>
                         </div>
-                        <div class="info-block-desc">Nama, Kelas, Email, No HP. <strong>Edit jika ada beda</strong> dari customer.</div>
+                        <div class="info-block-desc">Nomor orang tua membantu menemukan akun keluarga yang benar.</div>
                     </div>
                     <div class="info-block tag-a">
                         <div class="info-block-header">
                             <span class="info-block-tag">2</span>
-                            <div class="info-block-title">Tombol "Ganti Profil"</div>
+                            <div class="info-block-title">Pilih profil anak penerima paket</div>
                         </div>
-                        <div class="info-block-desc">Salah pilih anak? Balik ke step pilih anak tanpa kehilangan progress.</div>
-                    </div>
-                    <div class="info-block tag-c">
-                        <div class="info-block-header">
-                            <span class="info-block-tag">3</span>
-                            <div class="info-block-title">Akses Login Anak</div>
-                        </div>
-                        <div class="info-block-desc">No HP & Email anak <strong>tidak bisa login</strong>. Username & PIN auto dikirim via <strong>WA Orang Tua</strong> setelah pembayaran.</div>
-                    </div>
-                    <div class="info-block tag-a">
-                        <div class="info-block-header">
-                            <span class="info-block-tag">4</span>
-                            <div class="info-block-title">Centang Konfirmasi</div>
-                        </div>
-                        <div class="info-block-desc">Wajib centang "Saya sudah mencocokkan data Anak dengan informasi terbaru".</div>
+                        <div class="info-block-desc">Pastikan paket tidak masuk ke anak atau akun keluarga yang salah.</div>
                     </div>
                 </div>
                 <div class="layout-right cols-1">
                     <div class="right-cell">
-                        <div class="right-cell-image">
-                            <img src="bayar/bayar-6.png" alt="Lengkapi Data Anak — Keisha Azzahra">
+                        <div class="right-cell-image page-asset-frame">
+                            <img src="page-assets/Payment%20Sudah%20punya%20akun.png" alt="Payment sudah punya akun">
                         </div>
+                        <div class="right-cell-label"><span class="cell-tag">Asset</span> Payment sudah punya akun</div>
                     </div>
                 </div>
             </div>
 
-            <div class="legal-warning animate-in">
-                <div class="legal-warning-icon">🚨</div>
-                <div class="legal-warning-content">
-                    <div class="legal-warning-title">⚠️ Peringatan Hukum — Wajib Dipahami Agent</div>
-                    <div class="legal-warning-text">
-                        <strong>Agen DILARANG</strong> menggunakan data pribadi agen, data fiktif, data tidak valid, atau data milik pihak lain yang tidak benar — selain <strong>data orang tua pengguna produk</strong>. Pelanggaran dapat dikenakan <strong>sanksi pidana</strong> berdasarkan <em>Pasal 68 UU No. 27 Tahun 2022 (Pelindungan Data Pribadi)</em> dan <em>Pasal 35 UU No. 11 Tahun 2008 (ITE)</em> — dengan ancaman <strong>pidana penjara dan/atau denda</strong>.
-                    </div>
-                </div>
+            <div class="compact-notice warning animate-in">
+                <span class="compact-notice-icon">⚠️</span>
+                <div><strong>Jangan asal buat akun baru.</strong> Jika customer sudah punya akun, cari dulu agar paket tidak terpisah dari akun keluarga existing.</div>
             </div>
 
             <div class="slide-footer">
                 <div>UU PDP Sosialisasi · 21 Mei 2026</div>
-                <div class="footer-pill">📌 Berlaku Sejak 6 Juni 2026</div>
+                <div class="footer-pill">📌 Payment · Wajib AIC</div>
             </div>
         </div>
 
-        <!-- ============ SLIDE 15: KONFIRMASI & TOTAL BAYAR ============ -->
-        <div class="slide compact-header">
-            <div class="slide-header">
-                <div class="brand">
-                    <span class="brand-dot"></span>
-                    Ruangguru × Sosialisasi Agent
-                </div>
-                <div class="slide-tag">Sesi 3 · Konfirmasi</div>
-            </div>
-
-            <div class="animate-in">
-                <div class="slide-eyebrow">Step 4 dari 4 · Konfirmasi</div>
-                <h1 class="slide-title">Konfirmasi & <span class="accent">Total Bayar</span></h1>
-                <p class="slide-subtitle">Sebelum bayar, sampaikan info akses ke customer & cek rincian akhir. Setelah ini → pilih metode pembayaran.</p>
-            </div>
-
-            <div class="aic-tracker animate-in">
-                <span class="aic-tracker-step">1. Cari Akun</span>
-                <span class="aic-tracker-arrow">→</span>
-                <span class="aic-tracker-step">2. Orang Tua</span>
-                <span class="aic-tracker-arrow">→</span>
-                <span class="aic-tracker-step">3. Anak</span>
-                <span class="aic-tracker-arrow">→</span>
-                <span class="aic-tracker-step active">4. Konfirmasi</span>
-            </div>
-
-            <div class="layout-split animate-in">
-                <div class="layout-left">
-                    <div class="info-block tag-a">
-                        <div class="info-block-header">
-                            <span class="info-block-tag">1</span>
-                            <div class="info-block-title">Sampaikan ke Customer</div>
-                        </div>
-                        <div class="info-block-desc">3 hal: <strong>Akses Login Anak</strong> (Username/PIN ke WA Anak), <strong>Akses Login Ortu</strong> (No HP Ortu), <strong>Invoice</strong> ke WA Ortu.</div>
-                    </div>
-                    <div class="info-block tag-c">
-                        <div class="info-block-header">
-                            <span class="info-block-tag">2</span>
-                            <div class="info-block-title">Rincian & Total</div>
-                        </div>
-                        <div class="info-block-desc">Summary final: profil anak, data ortu, <strong>kode kupon</strong> (Sispres/Renewal/dll), rincian harga, total. CTA: <em>"Pilih Metode Pembayaran"</em>.</div>
-                    </div>
-                </div>
-                <div class="layout-right cols-2">
-                    <div class="right-cell">
-                        <div class="right-cell-image">
-                            <img src="bayar/bayar-7.png" alt="Konfirmasi — info ke customer">
-                        </div>
-                        <div class="right-cell-label"><span class="cell-tag">1</span> Sampaikan ke Customer</div>
-                    </div>
-                    <div class="right-cell tag-c">
-                        <div class="right-cell-image">
-                            <img src="bayar/bayar-8.png" alt="Rincian harga & total bayar">
-                        </div>
-                        <div class="right-cell-label"><span class="cell-tag">2</span> Rincian & Total</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="compact-notice animate-in">
-                <span class="compact-notice-icon">💬</span>
-                <div><strong>Wajib centang</strong> "Agen memahami penggunaan data customer" (UU PDP compliance). <strong>Semua kupon</strong> Sispres / Renewal / biasa tersedia di flow ini.</div>
-            </div>
-
-            <div class="slide-footer">
-                <div>UU PDP Sosialisasi · 21 Mei 2026</div>
-                <div class="footer-pill">📌 Berlaku Sejak 6 Juni 2026</div>
-            </div>
-        </div>
-
-        <!-- ============ SLIDE 16: SUMMARY / RINGKASAN ============ -->
+        <!-- ============ SLIDE 12: SUMMARY / RINGKASAN ============ -->
         <div class="slide">
             <div class="slide-header">
                 <div class="brand">
@@ -3305,47 +2941,44 @@
             </div>
 
             <div class="animate-in">
-                <div class="slide-eyebrow">Ringkasan</div>
+                <div class="slide-eyebrow">Ringkasan Agent</div>
                 <h1 class="slide-title">Yang Perlu <span class="accent">Diingat</span></h1>
             </div>
 
             <div class="summary-hero animate-in">
                 <div class="summary-hero-tag">📅 GO LIVE</div>
                 <div class="summary-hero-date">6 Juni 2026</div>
-                <div class="summary-hero-desc">Sistem baru berlaku — <strong>100% pembayaran wajib via AIC</strong>. Tidak ada guest purchase atau invoice manual lagi.</div>
+                <div class="summary-hero-desc">Tiga flow utama: <strong>Login & Registrasi</strong>, <strong>Profil</strong>, dan <strong>Payment</strong>. Semua pembelian orang tua via agent wajib lewat AIC.</div>
             </div>
 
             <div class="summary-grid animate-in">
                 <div class="summary-col">
                     <div class="summary-col-header">
-                        <span class="summary-col-icon">💳</span>
-                        <span>Pembayaran (AIC) — Yang Berubah</span>
+                        <span class="summary-col-icon">✅</span>
+                        <span>Checklist Utama</span>
                     </div>
                     <ul class="summary-list">
-                        <li><strong>Semua pembayaran wajib via AIC</strong> — organik, agent, renewal, split paket.</li>
-                        <li>Cari akun pakai <strong>No HP Ortu</strong> (best practice) atau No HP Anak.</li>
-                        <li>Hasil pencarian sudah mencakup <strong>akun aktif, data CBC, & leads ter-assign</strong>.</li>
-                        <li>4 step: Cari Akun → <strong>Orang Tua</strong> → <strong>Anak</strong> → Konfirmasi.</li>
-                        <li><strong>Renewal</strong> wajib via mode "Sudah punya akun".</li>
-                        <li><strong>Lead auto-assign</strong> ke agent setelah AIC sukses (no CSV manual).</li>
-                        <li><strong>Semua kupon</strong> (Sispres, Renewal, dll) bisa di AIC.</li>
-                        <li class="warn">Data customer <strong>wajib akurat</strong> — UU PDP sanksi pidana untuk data palsu/fiktif.</li>
+                        <li><strong>Akun utama</strong> adalah akun orang tua.</li>
+                        <li><strong>No HP orang tua unique</strong> untuk satu akun keluarga.</li>
+                        <li><strong>Anak</strong> adalah profil penerima paket.</li>
+                        <li><strong>Anak login</strong> pakai username dan PIN.</li>
+                        <li><strong>Semua pembelian orang tua via agent wajib lewat AIC.</strong></li>
+                        <li><strong>Payment AIC</strong> harus pilih akun tujuan yang benar.</li>
+                        <li class="warn"><strong>Jangan pakai</strong> data fiktif, data agent, atau data orang lain.</li>
                     </ul>
                 </div>
 
                 <div class="summary-col">
                     <div class="summary-col-header">
-                        <span class="summary-col-icon">📅</span>
-                        <span>Timeline Sosialisasi</span>
+                        <span class="summary-col-icon">💬</span>
+                        <span>Kalimat Bantuan</span>
                     </div>
-                    <ul class="summary-timeline">
-                        <li><span class="date-pill">21 Mei</span> <span>Leadership RM sync</span></li>
-                        <li><span class="date-pill">21–26 Mei</span> <span>Modul + piloting internal</span></li>
-                        <li><span class="date-pill">26 Mei</span> <span>Sosialisasi ke 5 region pilot</span></li>
-                        <li><span class="date-pill highlight">2–3 Juni</span> <span>Sosialisasi <strong>BM</strong> (Workshop 2 arah)</span></li>
-                        <li><span class="date-pill highlight">4–5 Juni</span> <span>Sosialisasi <strong>FEC & SA</strong> (1 arah + BM support)</span></li>
-                        <li><span class="date-pill go-live">6 Juni</span> <span><strong>Sistem AIC GO LIVE 🚀</strong></span></li>
-                        <li><span class="date-pill">6 Juni+</span> <span>Video tutorial closing + FAQ docs</span></li>
+                    <ul class="summary-list">
+                        <li>"Nomor HP orang tua hanya untuk satu akun keluarga."</li>
+                        <li>"Kalau sudah punya akun, kita cari dulu agar paket tidak terpisah."</li>
+                        <li>"Setiap pembelian via agent harus lewat AIC dulu ya."</li>
+                        <li>"Anak bisa login sendiri dengan username dan PIN."</li>
+                        <li>"Sebelum bayar, saya cocokkan akun orang tua dan profil anak dulu ya."</li>
                     </ul>
                 </div>
             </div>
@@ -3353,7 +2986,7 @@
             <div class="summary-cta animate-in">
                 <div class="summary-cta-icon">💬</div>
                 <div class="summary-cta-content">
-                    <strong>Ada pertanyaan?</strong> Hubungi BM masing-masing region atau tim PIC sosialisasi (Joe, Putri, Helen, Alvin). FAQ & video tutorial akan tersedia setelah 6 Juni.
+                    <strong>Script singkat:</strong> "Kita proses pembelian via AIC dulu supaya akun orang tua, profil anak, dan paketnya tersambung dengan benar."
                 </div>
             </div>
 
