@@ -1996,14 +1996,42 @@
         }
 
         .asset-slide .right-cell-image {
-            height: 404px;
-            min-height: 404px;
+            height: 430px;
+            min-height: 430px;
         }
 
         .asset-slide .page-asset-frame img {
             width: 100%;
             height: 100%;
             object-fit: contain;
+        }
+
+        .asset-slide .right-cell-label {
+            display: none;
+        }
+
+        .asset-slide .right-cell {
+            gap: 0;
+        }
+
+        @media (max-width: 768px) {
+            .asset-slide .layout-split {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .asset-slide .layout-left {
+                display: none;
+            }
+
+            .asset-slide .layout-right {
+                height: 560px;
+            }
+
+            .asset-slide .right-cell-image {
+                height: 536px;
+                min-height: 536px;
+            }
         }
 
         .right-cell-label {
