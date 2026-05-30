@@ -2014,6 +2014,86 @@
             gap: 0;
         }
 
+        .workflow-slide .layout-split {
+            grid-template-columns: minmax(0, 2.7fr) minmax(0, 7.3fr);
+        }
+
+        .workflow-slide .layout-right {
+            height: 452px;
+        }
+
+        .workflow-slide .right-cell-image {
+            height: 430px;
+            min-height: 430px;
+            background: #fff;
+        }
+
+        .workflow-slide .right-cell-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .workflow-slide {
+            padding: 32px 44px 24px;
+        }
+
+        .workflow-slide .slide-header {
+            margin-bottom: 14px;
+        }
+
+        .workflow-slide .slide-title {
+            font-size: clamp(26px, 2.8vw, 36px);
+            margin-bottom: 8px;
+        }
+
+        .workflow-slide .slide-subtitle {
+            max-width: 1060px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .workflow-notes {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            margin: 14px 0 12px;
+            flex-shrink: 0;
+        }
+
+        .workflow-notes .info-block {
+            padding: 12px 14px;
+            gap: 6px;
+        }
+
+        .workflow-notes .info-block-title {
+            font-size: 13px;
+        }
+
+        .workflow-notes .info-block-desc {
+            font-size: 12px;
+            line-height: 1.45;
+        }
+
+        .workflow-image-frame {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 10px;
+            padding: 14px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            overflow: visible;
+        }
+
+        .workflow-image-frame img {
+            width: min(100%, 820px);
+            height: auto;
+            border-radius: 4px;
+            display: block;
+        }
+
         @media (max-width: 768px) {
             .asset-slide .layout-split {
                 grid-template-columns: 1fr;
@@ -2031,6 +2111,56 @@
             .asset-slide .right-cell-image {
                 height: 536px;
                 min-height: 536px;
+            }
+
+            .workflow-slide .layout-split {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .workflow-slide .layout-left {
+                display: none;
+            }
+
+            .workflow-slide .layout-right {
+                height: auto;
+            }
+
+            .workflow-slide .right-cell-image {
+                height: auto;
+                min-height: 0;
+                padding: 8px;
+            }
+
+            .workflow-slide .right-cell-image img {
+                width: 100%;
+                height: auto;
+            }
+
+            .workflow-slide {
+                padding: 32px 24px 24px;
+            }
+
+            .workflow-slide .slide-title {
+                font-size: 30px;
+            }
+
+            .workflow-notes {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .workflow-notes .info-block {
+                padding: 10px 12px;
+            }
+
+            .workflow-image-frame {
+                padding: 8px;
+                border-radius: 8px;
+            }
+
+            .workflow-image-frame img {
+                width: 100%;
             }
         }
 
@@ -2252,7 +2382,7 @@
                     <span class="brand-dot"></span>
                     Ruangguru × Sosialisasi Agent
                 </div>
-                <div class="slide-tag">Sesi 1 dari 4</div>
+                <div class="slide-tag">Introduction and Timeline</div>
             </div>
 
             <div class="animate-in">
@@ -2314,7 +2444,7 @@
                     <span class="brand-dot"></span>
                     Ruangguru × Sosialisasi Agent
                 </div>
-                <div class="slide-tag">Sesi 1 dari 4</div>
+                <div class="slide-tag">Introduction and Timeline</div>
             </div>
 
             <div class="animate-in">
@@ -2396,7 +2526,7 @@
                     <span class="brand-dot"></span>
                     Ruangguru × Sosialisasi Agent
                 </div>
-                <div class="slide-tag">Sesi 1 dari 4</div>
+                <div class="slide-tag">Introduction and Timeline</div>
             </div>
 
             <div class="animate-in">
@@ -2507,7 +2637,7 @@
                     <span class="brand-dot"></span>
                     Ruangguru × Sosialisasi Agent
                 </div>
-                <div class="slide-tag">Flow 1 · Login & Registrasi</div>
+                <div class="slide-tag">System Adjustment : Login & Register</div>
             </div>
 
             <div class="animate-in">
@@ -2563,7 +2693,7 @@
                     <span class="brand-dot"></span>
                     Ruangguru × Sosialisasi Agent
                 </div>
-                <div class="slide-tag">Flow 1 · Login & Registrasi</div>
+                <div class="slide-tag">System Adjustment : Login & Register</div>
             </div>
 
             <div class="animate-in">
@@ -2619,7 +2749,7 @@
                     <span class="brand-dot"></span>
                     Ruangguru × Sosialisasi Agent
                 </div>
-                <div class="slide-tag">Flow 1 · Login & Registrasi</div>
+                <div class="slide-tag">System Adjustment : Login & Register</div>
             </div>
 
             <div class="animate-in">
@@ -2675,7 +2805,7 @@
                     <span class="brand-dot"></span>
                     Ruangguru × Sosialisasi Agent
                 </div>
-                <div class="slide-tag">Flow 1 · Login & Registrasi</div>
+                <div class="slide-tag">System Adjustment : Login & Register</div>
             </div>
 
             <div class="animate-in">
@@ -2731,7 +2861,7 @@
                     <span class="brand-dot"></span>
                     Ruangguru × Sosialisasi Agent
                 </div>
-                <div class="slide-tag">Flow 2 · Profil</div>
+                <div class="slide-tag">System Adjustment : Profil</div>
             </div>
 
             <div class="animate-in">
@@ -2787,7 +2917,7 @@
                     <span class="brand-dot"></span>
                     Ruangguru × Sosialisasi Agent
                 </div>
-                <div class="slide-tag">Flow 2 · Profil</div>
+                <div class="slide-tag">System Adjustment : Profil</div>
             </div>
 
             <div class="animate-in">
@@ -2843,7 +2973,7 @@
                     <span class="brand-dot"></span>
                     Ruangguru × Sosialisasi Agent
                 </div>
-                <div class="slide-tag">Flow 3 · Payment</div>
+                <div class="slide-tag">System Adjustment : Payment</div>
             </div>
 
             <div class="animate-in">
@@ -2904,7 +3034,7 @@
                     <span class="brand-dot"></span>
                     Ruangguru × Sosialisasi Agent
                 </div>
-                <div class="slide-tag">Flow 3 · Payment</div>
+                <div class="slide-tag">System Adjustment : Payment</div>
             </div>
 
             <div class="animate-in">
@@ -2958,14 +3088,69 @@
             </div>
         </div>
 
-        <!-- ============ SLIDE 12: SUMMARY / RINGKASAN ============ -->
+        <!-- ============ SLIDE 12: PERUBAHAN FLOW PAYMENT SALES ============ -->
+        <div class="slide workflow-slide">
+            <div class="slide-header">
+                <div class="brand">
+                    <span class="brand-dot"></span>
+                    Ruangguru × Sosialisasi Agent
+                </div>
+                <div class="slide-tag">Implementation</div>
+            </div>
+
+            <div class="animate-in">
+                <div class="slide-eyebrow">Perubahan Workflow Sales</div>
+                <h1 class="slide-title">Flow Lama vs Flow Baru <span class="accent">Payment via AIC</span></h1>
+                <p class="slide-subtitle">Flow baru membuat agent memilih status akun customer lebih dulu, lalu mencocokkan akun orang tua dan profil anak sebelum draft invoice dibuat.</p>
+            </div>
+
+            <div class="workflow-notes animate-in">
+                <div class="info-block tag-b">
+                    <div class="info-block-header">
+                        <span class="info-block-tag">Lama</span>
+                        <div class="info-block-title">Rawan salah atribusi</div>
+                    </div>
+                    <div class="info-block-desc">Agent mengisi data sesuai CRM. Jika data tidak cocok, transaksi bisa clear atau tidak terdaftar benar di CRM.</div>
+                </div>
+                <div class="info-block tag-a">
+                    <div class="info-block-header">
+                        <span class="info-block-tag">Baru</span>
+                        <div class="info-block-title">Pilih akun tujuan dulu</div>
+                    </div>
+                    <div class="info-block-desc">Agent memilih <strong>sudah punya akun</strong> atau <strong>belum punya akun</strong> sebelum invoice dibuat.</div>
+                </div>
+                <div class="info-block tag-c">
+                    <div class="info-block-header">
+                        <span class="info-block-tag">AIC</span>
+                        <div class="info-block-title">Gerbang wajib sales flow</div>
+                    </div>
+                    <div class="info-block-desc"><strong>Setiap pembelian orang tua via agent wajib lewat AIC</strong> agar paket masuk ke akun keluarga dan profil anak yang benar.</div>
+                </div>
+            </div>
+
+            <div class="workflow-image-frame animate-in">
+                <img src="page-assets/payment-flow-old-vs-new.jpeg" alt="Flowchart perubahan payment lama dan baru">
+            </div>
+
+            <div class="compact-notice warning animate-in">
+                <span class="compact-notice-icon">⚠️</span>
+                <div><strong>Jangan bypass AIC.</strong> Flow baru dipakai untuk membuat, memilih, atau memperbarui akun sebelum draft invoice.</div>
+            </div>
+
+            <div class="slide-footer">
+                <div>UU PDP Sosialisasi · 21 Mei 2026</div>
+                <div class="footer-pill">📌 Sales Workflow · Flow Lama vs Baru</div>
+            </div>
+        </div>
+
+        <!-- ============ SLIDE 13: SUMMARY / RINGKASAN ============ -->
         <div class="slide">
             <div class="slide-header">
                 <div class="brand">
                     <span class="brand-dot"></span>
                     Ruangguru × Sosialisasi Agent
                 </div>
-                <div class="slide-tag">Penutup</div>
+                <div class="slide-tag">Summary</div>
             </div>
 
             <div class="animate-in">
