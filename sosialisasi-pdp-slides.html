@@ -2094,6 +2094,141 @@
             display: block;
         }
 
+        .case-slide {
+            background: linear-gradient(180deg, #FFFFFF 0%, #F6FBFD 100%);
+            padding: 34px 44px 24px;
+        }
+
+        .case-slide .slide-header {
+            margin-bottom: 16px;
+        }
+
+        .case-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.12fr) minmax(300px, 0.78fr);
+            gap: 28px;
+            flex: 1;
+            min-height: 0;
+            align-items: start;
+        }
+
+        .case-title {
+            color: #20B6C5;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(26px, 3vw, 34px);
+            font-weight: 800;
+            line-height: 1.18;
+            margin-bottom: 10px;
+            max-width: 1020px;
+        }
+
+        .case-slide > .case-title {
+            flex-shrink: 0;
+        }
+
+        .case-title::after {
+            content: "";
+            display: block;
+            width: 104px;
+            height: 6px;
+            background: #20B6C5;
+            margin-top: 12px;
+        }
+
+        .case-story {
+            background: rgba(255, 255, 255, 0.72);
+            border-left: 5px solid #20B6C5;
+            border-radius: 8px;
+            padding: 18px 20px;
+            box-shadow: 0 10px 26px rgba(13, 35, 70, 0.06);
+        }
+
+        .case-copy {
+            margin-top: 0;
+            color: #111827;
+            font-size: 15px;
+            line-height: 1.75;
+        }
+
+        .case-copy strong {
+            font-weight: 800;
+        }
+
+        .case-section {
+            margin-top: 18px;
+        }
+
+        .case-section:first-child {
+            margin-top: 0;
+        }
+
+        .case-task-panel {
+            background: #FFFFFF;
+            border: 1px solid #D8EAF0;
+            border-radius: 8px;
+            padding: 18px;
+            box-shadow: 0 12px 30px rgba(13, 35, 70, 0.08);
+        }
+
+        .case-section-title {
+            color: #111827;
+            font-size: 15px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .case-data {
+            color: #111827;
+            font-size: 14px;
+            line-height: 1.55;
+            background: #EEF9FB;
+            border: 1px solid #CBEFF4;
+            border-radius: 8px;
+            padding: 10px 12px;
+        }
+
+        .case-steps {
+            margin: 8px 0 0 22px;
+            color: #111827;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .case-steps li {
+            padding-left: 12px;
+        }
+
+        .case-answer {
+            display: none;
+        }
+
+        .case-answer.is-visible {
+            display: block;
+            background: #F7F9FC;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            margin-top: 12px;
+            padding: 10px 12px;
+        }
+
+        .case-reveal-btn {
+            margin-top: 10px;
+            border: 0;
+            border-radius: 999px;
+            background: var(--gradient-primary);
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+            padding: 10px 16px;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .case-reveal-btn:hover {
+            filter: brightness(0.96);
+        }
+
         @media (max-width: 768px) {
             .asset-slide .layout-split {
                 grid-template-columns: 1fr;
@@ -2162,6 +2297,30 @@
             .workflow-image-frame img {
                 width: 100%;
             }
+
+            .case-slide {
+                padding: 32px 24px 24px;
+            }
+
+            .case-layout {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .case-title {
+                font-size: 24px;
+            }
+
+            .case-copy {
+                font-size: 14px;
+                line-height: 1.7;
+            }
+
+            .case-story,
+            .case-task-panel {
+                padding: 14px;
+            }
+
         }
 
         .right-cell-label {
@@ -3143,7 +3302,181 @@
             </div>
         </div>
 
-        <!-- ============ SLIDE 13: SUMMARY / RINGKASAN ============ -->
+        <!-- ============ SLIDE 13: STUDY CASE 1 ============ -->
+        <div class="slide case-slide">
+            <div class="slide-header">
+                <div class="brand">
+                    <span class="brand-dot"></span>
+                    Ruangguru × Sosialisasi Agent
+                </div>
+                <div class="slide-tag">Study Cases</div>
+            </div>
+
+            <h1 class="case-title animate-in">Scenario 1: User baru walk in ke cabang</h1>
+
+            <div class="case-layout animate-in">
+                <div class="case-story">
+                    <p class="case-copy">Saya adalah <strong>orang tua</strong> yang memiliki anak berusia 4 tahun. Saya tertarik untuk mendaftarkan anak saya ke program bimbingan belajar Mathchamps di cabang Brain Academy yang lokasinya dekat dengan rumah saya. Saya memutuskan <strong>langsung datang ke cabang</strong> untuk konsultasi dan <strong>melakukan pembelian</strong>. Sebelumnya saya <strong>belum pernah</strong> menggunakan layanan dari Ruangguru.</p>
+                </div>
+
+                <aside class="case-task-panel">
+                    <div class="case-section">
+                        <div class="case-section-title">Sample data:</div>
+                        <div class="case-data">No hp ortu: 087855239739</div>
+                    </div>
+
+                    <div class="case-section">
+                        <div class="case-section-title">Apa yang harus Agent lakukan untuk membuat invoice user ini?</div>
+                        <button class="case-reveal-btn" type="button" onclick="toggleCaseAnswer(this)">Lihat jawaban</button>
+                        <div class="case-answer">
+                            <ol class="case-steps">
+                                <li>Pilih <strong>belum punya akun</strong>.</li>
+                                <li>Masukkan nomor hp orang tua.</li>
+                                <li>Isi data anak: nama, kelas, email, no hp.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <div class="slide-footer">
+                <div>UU PDP Sosialisasi · 21 Mei 2026</div>
+                <div class="footer-pill">📌 Study Cases · User Baru</div>
+            </div>
+        </div>
+
+        <!-- ============ SLIDE 14: STUDY CASE 2 ============ -->
+        <div class="slide case-slide">
+            <div class="slide-header">
+                <div class="brand">
+                    <span class="brand-dot"></span>
+                    Ruangguru × Sosialisasi Agent
+                </div>
+                <div class="slide-tag">Study Cases</div>
+            </div>
+
+            <h1 class="case-title animate-in">Scenario 2: User renewal, Orang tua tidak mengizinkan No HP masuk ke Ruangguru</h1>
+
+            <div class="case-layout animate-in">
+                <div class="case-story">
+                    <p class="case-copy">Saya <strong>siswa English Academy</strong> selama mengikuti program di EA saya merasa puas dengan pelayanan dan proses belajarnya. Orang tua saya juga merasa kemampuan bahasa inggris saya berkembang pesat setelah bergabung di EA. Dari pengalaman tersebut, orang tua saya menyarankan saya <strong>mengambil bimbingan</strong> belajar <strong>Brain Academy Offline</strong>. Saya diminta langsung berkonsultasi dengan kakak-kakak dari Ruangguru dan <strong>orang tua saya tidak mau terhubung</strong> dengan tim Ruangguru.</p>
+                </div>
+
+                <aside class="case-task-panel">
+                    <div class="case-section">
+                        <div class="case-section-title">Sample data:</div>
+                        <div class="case-data">Nomer hp anak: 081234567890</div>
+                    </div>
+
+                    <div class="case-section">
+                        <div class="case-section-title">Apa yang harus Agent lakukan untuk membuat invoice user ini?</div>
+                        <button class="case-reveal-btn" type="button" onclick="toggleCaseAnswer(this)">Lihat jawaban</button>
+                        <div class="case-answer">
+                            <ol class="case-steps">
+                                <li>Pilih <strong>sudah punya akun</strong>.</li>
+                                <li>Masukin nomer hp anak.</li>
+                                <li>Pilih data anak.</li>
+                                <li>Isi No HP Orang tua sama dengan nomor Anak.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <div class="slide-footer">
+                <div>UU PDP Sosialisasi · 21 Mei 2026</div>
+                <div class="footer-pill">📌 Study Cases · Renewal</div>
+            </div>
+        </div>
+
+        <!-- ============ SLIDE 15: STUDY CASE 3 ============ -->
+        <div class="slide case-slide">
+            <div class="slide-header">
+                <div class="brand">
+                    <span class="brand-dot"></span>
+                    Ruangguru × Sosialisasi Agent
+                </div>
+                <div class="slide-tag">Study Cases</div>
+            </div>
+
+            <h1 class="case-title animate-in">Scenario 3: User renewal, Orang tua ingin dapat laporan progress belajar</h1>
+
+            <div class="case-layout animate-in">
+                <div class="case-story">
+                    <p class="case-copy">Saya <strong>siswa</strong> kelas 11 SMA yang <strong>sudah bergabung</strong> dengan <strong>Brain Academy</strong> selama 1 tahun ini. Selama ini saya merasa belajar di BA menyenangkan, penjelasan MT mudah dimengerti dan latihan soal mirip dengan soal ujian di sekolah. Di <strong>tahun ajaran baru</strong> ini saya meminta izin ke orang tua untuk <strong>lanjut bimbingan belajar</strong> di BA. Orang tua saya menyetujui. Di kelas 12 nanti <strong>orang tua</strong> saya ingin mendapatkan <strong>update</strong> progress <strong>perkembangan</strong> saya setiap bulan langsung <strong>melalui WA</strong> selain itu orang tua saya juga ingin mendapatkan informasi seluruh program promosi di Ruangguru.</p>
+                </div>
+
+                <aside class="case-task-panel">
+                    <div class="case-section">
+                        <div class="case-section-title">Sample data:</div>
+                        <div class="case-data">Nomer HP anak: 081234700889<br>Nomer HP ortu: 081234700881</div>
+                    </div>
+
+                    <div class="case-section">
+                        <div class="case-section-title">Apa yang harus Agent lakukan untuk membuat invoice user ini?</div>
+                        <button class="case-reveal-btn" type="button" onclick="toggleCaseAnswer(this)">Lihat jawaban</button>
+                        <div class="case-answer">
+                            <ol class="case-steps">
+                                <li>Pilih <strong>sudah punya akun</strong>.</li>
+                                <li>Masukin nomer hp anak.</li>
+                                <li>Pilih data anak.</li>
+                                <li>Update No HP Orang tua.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <div class="slide-footer">
+                <div>UU PDP Sosialisasi · 21 Mei 2026</div>
+                <div class="footer-pill">📌 Study Cases · Progress Belajar</div>
+            </div>
+        </div>
+
+        <!-- ============ SLIDE 16: STUDY CASE 4 ============ -->
+        <div class="slide case-slide">
+            <div class="slide-header">
+                <div class="brand">
+                    <span class="brand-dot"></span>
+                    Ruangguru × Sosialisasi Agent
+                </div>
+                <div class="slide-tag">Study Cases</div>
+            </div>
+
+            <h1 class="case-title animate-in">Scenario 4: Anak sudah berlangganan, Orang tua ingin mendaftarkan anak lain</h1>
+
+            <div class="case-layout animate-in">
+                <div class="case-story">
+                    <p class="case-copy">Saya adalah <strong>orang tua</strong> yang memiliki <strong>3 anak</strong>. Sudah 2 tahun ini, saya mempercayakan <strong>anak pertama</strong> saya bergabung di <strong>Brain Academy</strong>. Lalu <strong>anak kedua</strong> saya sudah 1 tahun ini bergabung dengan <strong>English Academy</strong>. Di tahun ini saya ingin <strong>mendaftarkan anak ketiga</strong> saya yang berusia 7 tahun di program <strong>Mathchamps</strong>.</p>
+                </div>
+
+                <aside class="case-task-panel">
+                    <div class="case-section">
+                        <div class="case-section-title">Sample data:</div>
+                        <div class="case-data">Nomer HP ortu: 081276540022</div>
+                    </div>
+
+                    <div class="case-section">
+                        <div class="case-section-title">Apa yang harus Agent lakukan untuk membuat invoice user ini?</div>
+                        <button class="case-reveal-btn" type="button" onclick="toggleCaseAnswer(this)">Lihat jawaban</button>
+                        <div class="case-answer">
+                            <ol class="case-steps">
+                                <li>Pilih <strong>sudah punya akun</strong>.</li>
+                                <li>Masukin nomer hp ortu.</li>
+                                <li>Pilih tambah anak.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <div class="slide-footer">
+                <div>UU PDP Sosialisasi · 21 Mei 2026</div>
+                <div class="footer-pill">📌 Study Cases · Anak Lain</div>
+            </div>
+        </div>
+
+        <!-- ============ SLIDE 17: SUMMARY / RINGKASAN ============ -->
         <div class="slide">
             <div class="slide-header">
                 <div class="brand">
@@ -3236,6 +3569,12 @@
 
         function nextSlide() { showSlide(current + 1); }
         function prevSlide() { showSlide(current - 1); }
+
+        function toggleCaseAnswer(button) {
+            const answer = button.nextElementSibling;
+            const isVisible = answer.classList.toggle('is-visible');
+            button.textContent = isVisible ? 'Sembunyikan jawaban' : 'Lihat jawaban';
+        }
 
         document.addEventListener('keydown', (e) => {
             if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
